@@ -37,6 +37,8 @@
     <meta property="og:site_name" content="Acuvera Clinical" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_PT" />
+    <meta property="og:locale:alternate" content="pt_BR" />
 
     <!-- ===== TWITTER CARD ===== -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,11 +59,11 @@
       "image": "https://www.acuveraclinical.org/assets/images/og-image.png",
       "description": "CRO indépendant spécialisé dans la surveillance, coordination et gestion d'essais cliniques en Afrique",
       "areaServed": "Africa",
-      "availableLanguage": ["French", "English"],
+      "availableLanguage": ["French", "English", "Portuguese"],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "availableLanguage": ["French", "English"]
+        "availableLanguage": ["French", "English", "Portuguese"]
       },
       "sameAs": ["https://www.linkedin.com/company/acuvera-clinical"]
     }
@@ -98,9 +100,11 @@
             --bg-primary: var(--dark-bg);
             --bg-secondary: #111827;
             --text-primary: var(--text-light);
-            --text-secondary: #9ca3af;
+            --text-secondary: #cbd5e1;
             --card-bg: rgba(255, 255, 255, 0.05);
-            --border-color: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --accent-ui: #60a5fa;
+            --badge-bg: rgba(96, 165, 250, 0.14);
         }
 
         [data-theme="light"] {
@@ -110,6 +114,8 @@
             --text-secondary: var(--text-muted);
             --card-bg: #ffffff;
             --border-color: rgba(0, 0, 0, 0.1);
+            --accent-ui: var(--secondary-blue);
+            --badge-bg: var(--light-blue);
         }
 
         * {
@@ -120,6 +126,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         body {
@@ -127,8 +134,8 @@
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
-            overflow-x: hidden;
-            transition: background 0.6s ease, color 0.6s ease;
+            overflow-x: clip;
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         h1,
@@ -293,6 +300,7 @@
             font-weight: 700;
             color: #ffffff;
             letter-spacing: -0.3px;
+            white-space: nowrap;
         }
 
         .navbar.scrolled .logo-title {
@@ -301,26 +309,36 @@
 
         .logo-subtitle {
             font-size: 0.65rem;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.78);
             text-transform: uppercase;
             letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .navbar.scrolled .logo-subtitle {
+            color: var(--text-secondary);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 1.5rem;
             list-style: none;
             margin: 0;
             padding: 0;
         }
 
         .nav-links a {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.88);
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--text-secondary);
         }
 
         .nav-links a::after {
@@ -334,7 +352,13 @@
             transition: var(--transition);
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .navbar.scrolled .nav-links a:hover,
+        .navbar.scrolled .nav-links a.active {
             color: var(--text-primary);
         }
 
@@ -342,63 +366,88 @@
             width: 100%;
         }
 
-        .nav-links a.active {
-            color: var(--text-primary);
-        }
-
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 1.2rem;
+            gap: 0.9rem;
+            flex-shrink: 0;
         }
 
         .lang-switch {
             display: flex;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
             border-radius: 30px;
-            padding: 4px;
-            gap: 4px;
+            padding: 3px;
+            gap: 2px;
             transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .lang-switch {
+            background: var(--card-bg);
+            border-color: var(--border-color);
         }
 
         .lang-btn {
-            padding: 0.4rem 0.9rem;
+            padding: 0.35rem 0.72rem;
             border: none;
             background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.78rem;
+            font-weight: 600;
             cursor: pointer;
             border-radius: 25px;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
+            line-height: 1.2;
+        }
+
+        .navbar.scrolled .lang-btn {
+            color: var(--text-secondary);
         }
 
         .lang-btn.active {
+            background: #ffffff;
+            color: var(--primary-blue);
+        }
+
+        .navbar.scrolled .lang-btn.active {
             background: var(--primary-blue);
-            color: #fff;
+            color: #ffffff;
         }
 
         .lang-btn:hover:not(.active) {
+            color: #ffffff;
+            transform: scale(1.04);
+        }
+
+        .navbar.scrolled .lang-btn:hover:not(.active) {
             color: var(--text-primary);
-            transform: scale(1.05);
         }
 
         .theme-toggle {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.4s ease;
-            font-size: 1rem;
+            transition: all 0.35s ease;
+            font-size: 0.95rem;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .navbar.scrolled .theme-toggle {
+            border-color: var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
         }
 
         .theme-toggle::after {
@@ -415,7 +464,7 @@
         }
 
         .theme-toggle:hover {
-            transform: rotate(180deg) scale(1.1);
+            transform: rotate(180deg) scale(1.08);
             background: var(--primary-blue);
             color: #fff;
             border-color: var(--primary-blue);
@@ -428,15 +477,20 @@
             background: none;
             border: none;
             cursor: pointer;
-            padding: 5px;
+            padding: 6px;
+            flex-shrink: 0;
         }
 
         .hamburger span {
-            width: 28px;
+            width: 26px;
             height: 2px;
-            background: var(--text-primary);
+            background: #ffffff;
             border-radius: 2px;
             transition: var(--transition);
+        }
+
+        .navbar.scrolled .hamburger span {
+            background: var(--text-primary);
         }
 
         .hamburger.active span:nth-child(1) {
@@ -467,30 +521,43 @@
         .mobile-menu {
             position: fixed;
             top: 0;
-            right: -100%;
-            width: 280px;
+            right: 0;
+            width: min(300px, 85vw);
             height: 100%;
             background: var(--bg-primary);
             z-index: 1001;
-            padding: 5rem 2rem 2rem;
-            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 4.5rem 2rem 2rem;
+            transform: translateX(100%);
+            visibility: hidden;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
             box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
         }
 
         .mobile-menu.active {
-            right: 0;
+            transform: translateX(0);
+            visibility: visible;
+            pointer-events: all;
         }
 
         .mobile-menu .close-menu {
             position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
+            top: 1.2rem;
+            right: 1.4rem;
             font-size: 1.8rem;
             background: none;
             border: none;
             color: var(--text-primary);
             cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
         }
 
         .mobile-menu ul {
@@ -499,19 +566,62 @@
         }
 
         .mobile-menu ul li {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.15rem;
         }
 
         .mobile-menu ul a {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 500;
             color: var(--text-primary);
             transition: var(--transition);
+            display: block;
+            padding: 0.25rem 0;
         }
 
         .mobile-menu ul a:hover {
-            color: var(--secondary-blue);
-            padding-left: 10px;
+            color: var(--accent-ui);
+            padding-left: 8px;
+        }
+
+        .mobile-lang-section {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .mobile-lang-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .mobile-lang-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .mobile-lang-btn {
+            padding: 0.55rem 0.4rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .mobile-lang-btn.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
         }
 
         /* ===== HERO avec vidéo client ===== */
@@ -653,6 +763,18 @@
         .btn-primary:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-solid {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: #ffffff;
+            box-shadow: 0 10px 28px rgba(0, 51, 102, 0.28);
+        }
+
+        .btn-solid:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 36px rgba(0, 85, 164, 0.38);
+            color: #ffffff;
         }
 
         .btn-secondary {
@@ -1028,8 +1150,7 @@
         }
 
         .legal-drawer-inner h3 {
-            font-size: 1.1rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             margin: 1.8rem 0 0.6rem;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -1076,6 +1197,7 @@
         section {
             padding: 7rem 5%;
             position: relative;
+            overflow-x: clip;
         }
 
         .container {
@@ -1090,7 +1212,7 @@
 
         .section-tag {
             display: inline-block;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             font-weight: 600;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -1304,7 +1426,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 3.2rem;
             font-weight: 700;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             display: block;
             line-height: 1;
         }
@@ -1357,13 +1479,13 @@
         .service-icon {
             width: 70px;
             height: 70px;
-            background: var(--light-blue);
+            background: var(--badge-bg);
             border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.8rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             margin-bottom: 1.5rem;
             transition: var(--transition);
         }
@@ -1390,7 +1512,7 @@
             align-items: center;
             gap: 0.5rem;
             margin-top: 1.5rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             font-weight: 600;
             transition: var(--transition);
             cursor: pointer;
@@ -1399,6 +1521,10 @@
         .service-link:hover {
             gap: 1rem;
             color: var(--primary-blue);
+        }
+
+        [data-theme="dark"] .service-link:hover {
+            color: #93c5fd;
         }
 
         /* ===== SITE VISITS (NOUVEAU) ===== */
@@ -1415,6 +1541,7 @@
 
         .visits-carousel-track {
             display: flex;
+            align-items: stretch;
             gap: 2rem;
             overflow-x: auto;
             scroll-behavior: smooth;
@@ -1436,15 +1563,17 @@
             transition: all 0.4s ease;
             position: relative;
             flex: 0 0 calc(33.333% - 1.34rem);
-            min-width: 320px;
+            min-width: 300px;
             scroll-snap-align: center;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
         }
 
         .visit-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-            border-color: var(--secondary-blue);
+            border-color: var(--accent-ui);
             z-index: 2;
         }
 
@@ -1453,6 +1582,7 @@
             height: 220px;
             overflow: hidden;
             position: relative;
+            flex-shrink: 0;
         }
 
         .visit-card .visit-image {
@@ -1466,6 +1596,12 @@
             transition: transform 0.6s ease, filter 0.6s ease;
         }
 
+        @media (hover: none) {
+            .visit-card .visit-image {
+                filter: none;
+            }
+        }
+
         .visit-card:hover .visit-image {
             filter: grayscale(0%);
             transform: scale(1.1);
@@ -1473,6 +1609,9 @@
 
         .visit-card .visit-info {
             padding: 1.5rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .visit-card .visit-info h4 {
@@ -1492,8 +1631,10 @@
             align-items: center;
             gap: 0.4rem;
             font-size: 0.8rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             font-weight: 500;
+            margin-top: auto;
+            padding-top: 0.5rem;
         }
 
         .visit-card .visit-info .visit-location i {
@@ -1541,7 +1682,7 @@
 
         .therapeutic-card i {
             font-size: 2.5rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             margin-bottom: 1rem;
         }
 
@@ -1755,7 +1896,7 @@
 
         .policy-card i {
             font-size: 1.8rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             margin-top: 0.2rem;
             flex-shrink: 0;
         }
@@ -1774,8 +1915,8 @@
 
         .policy-card .policy-badge {
             display: inline-block;
-            background: var(--light-blue);
-            color: var(--secondary-blue);
+            background: var(--badge-bg);
+            color: var(--accent-ui);
             font-size: 0.7rem;
             font-weight: 600;
             padding: 0.2rem 0.8rem;
@@ -1846,7 +1987,7 @@
 
         .contact-item i {
             font-size: 1.2rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             margin-top: 0.3rem;
             transition: var(--transition);
         }
@@ -2018,7 +2159,7 @@
 
         .drawer-headline {
             font-size: 1rem;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             font-weight: 500;
             font-style: italic;
         }
@@ -2053,7 +2194,7 @@
         }
 
         .drawer-benefit-item i {
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             font-size: 0.9rem;
             flex-shrink: 0;
         }
@@ -2077,7 +2218,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 2rem;
             font-weight: 700;
-            color: var(--secondary-blue);
+            color: var(--accent-ui);
             display: block;
         }
 
@@ -2259,8 +2400,7 @@
         .footer-grid {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 4rem;
+            gap: 3rem;
             margin-bottom: 4rem;
         }
 
@@ -2610,7 +2750,18 @@
         }
 
         /* ===== RESPONSIVE ===== */
-        /* ===== RESPONSIVE — Tablette ===== */
+        /* ===== RESPONSIVE — Petit Laptop ≤ 1240px ===== */
+        @media (max-width: 1240px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ===== RESPONSIVE — Tablette ≤ 1024px ===== */
         @media (max-width: 1024px) {
 
             .about-grid,
@@ -2625,18 +2776,11 @@
 
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
             }
 
             .features-list {
                 grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
             }
         }
 
@@ -2645,39 +2789,48 @@
 
             /* --- Navbar --- */
             .navbar {
-                padding: 0.9rem 4%;
+                padding: 0.85rem 4%;
             }
 
             .navbar.scrolled {
-                padding: 0.7rem 4%;
+                padding: 0.65rem 4%;
             }
 
-            /* Masquer le switcher de langue sur mobile — accessible via menu hamburger */
+            .nav-controls {
+                gap: 0.55rem;
+            }
+
+            /* Switcher de langue VISIBLE et compact sur mobile */
             .lang-switch {
-                display: none;
+                display: flex;
+                padding: 2px;
+                gap: 2px;
+            }
+
+            .lang-btn {
+                padding: 0.3rem 0.52rem;
+                font-size: 0.72rem;
             }
 
             /* Réduire le toggle thème */
             .theme-toggle {
-                width: 36px;
-                height: 36px;
-                font-size: 0.85rem;
+                width: 34px;
+                height: 34px;
+                font-size: 0.82rem;
             }
 
             /* Logo plus compact */
-            .logo-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 1.1rem;
+            .logo {
+                gap: 0.6rem;
             }
 
             .logo-img {
-                width: 38px !important;
-                height: 38px !important;
+                width: 36px !important;
+                height: 36px !important;
             }
 
             .logo-title {
-                font-size: 1.1rem;
+                font-size: 1.05rem;
             }
 
             .logo-subtitle {
@@ -2685,18 +2838,31 @@
             }
 
             /* --- Hero --- */
-            .hero-slide-inner {
-                padding: 0 16%;
-                max-width: 100%;
+            .hero {
+                height: 100svh;
+                min-height: 660px;
             }
 
-            /* Flèches du carousel hero : plus petites, déplacées vers le bas */
+            .hero-slide-inner {
+                padding: 0 1.25rem;
+                max-width: 100%;
+                margin-top: -1.5rem;
+            }
+
+            .hs-eyebrow {
+                font-size: 0.72rem;
+                letter-spacing: 1.5px;
+                padding: 0.42rem 0.95rem;
+                margin-bottom: 1.15rem;
+            }
+
+            /* Flèches du carousel hero : au-dessus du bouton WhatsApp (aucune collision) */
             .hero-nav-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 0.75rem;
+                width: 38px;
+                height: 38px;
+                font-size: 0.78rem;
                 top: auto;
-                bottom: 80px;
+                bottom: 5.5rem;
                 transform: none;
             }
 
@@ -2712,19 +2878,24 @@
                 transform: scale(1.08);
             }
 
+            .hero-indicators {
+                bottom: 2.2rem;
+            }
+
             .hs-title {
-                font-size: clamp(2rem, 8vw, 3rem);
+                font-size: clamp(2rem, 8.2vw, 2.9rem);
+                margin-bottom: 1.15rem;
             }
 
             .hs-sub {
                 font-size: 0.95rem;
-                margin-bottom: 2rem;
+                margin-bottom: 1.75rem;
             }
 
             .hs-cta-row {
                 flex-direction: column;
                 align-items: center;
-                gap: 1rem;
+                gap: 0.9rem;
             }
 
             .hs-cta-row .btn {
@@ -2749,11 +2920,20 @@
             /* --- Stats grid (about) --- */
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.4rem 1rem;
             }
 
             /* --- Services --- */
             .services-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
             }
 
             /* --- Carousel visites --- */
@@ -2763,10 +2943,12 @@
 
             .visits-carousel-track {
                 gap: 1rem;
+                padding: 1.5rem 0.25rem;
             }
 
             .visit-card {
-                flex: 0 0 calc(100% - 1rem);
+                flex: 0 0 86%;
+                min-width: 0;
             }
 
             /* --- Afrique --- */
@@ -2774,7 +2956,21 @@
                 grid-template-columns: 1fr;
             }
 
+            /* --- Contact --- */
+            .contact-form {
+                padding: 1.75rem 1.25rem;
+            }
+
+            .contact-item {
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+            }
+
             /* --- Footer --- */
+            footer {
+                padding: 3.5rem 5% 5.5rem;
+            }
+
             .footer-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
@@ -2795,33 +2991,81 @@
                 grid-template-columns: 1fr;
             }
 
-            /* --- Modal --- */
+            /* --- Modal & Notifications --- */
             .modal {
-                padding: 2rem 1.5rem;
+                padding: 1.75rem 1.25rem;
+            }
+
+            .notification {
+                top: 80px;
+                right: 12px;
+                left: 12px;
+                max-width: calc(100vw - 24px);
+                padding: 1rem 1.25rem;
+            }
+
+            /* --- WhatsApp Float compact sur mobile --- */
+            .whatsapp-float {
+                bottom: 16px;
+                right: 16px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.45rem;
             }
         }
 
-        /* ===== RESPONSIVE — Petit mobile ≤ 480px ===== */
-        @media (max-width: 480px) {
+        /* ===== RESPONSIVE — Petit mobile ≤ 420px ===== */
+        @media (max-width: 420px) {
 
-            /* Navbar encore plus compact */
             .navbar {
-                padding: 0.8rem 4%;
+                padding: 0.75rem 3.5%;
+            }
+
+            .logo {
+                gap: 0.45rem;
+            }
+
+            .logo-img {
+                width: 32px !important;
+                height: 32px !important;
             }
 
             .logo-title {
-                font-size: 1rem;
+                font-size: 0.92rem;
+            }
+
+            .nav-controls {
+                gap: 0.35rem;
+            }
+
+            .lang-btn {
+                padding: 0.25rem 0.42rem;
+                font-size: 0.68rem;
+            }
+
+            .theme-toggle {
+                width: 32px;
+                height: 32px;
+                font-size: 0.78rem;
+            }
+
+            .hamburger {
+                padding: 4px;
+            }
+
+            .hamburger span {
+                width: 22px;
             }
 
             /* Hero */
             .hs-eyebrow {
-                font-size: 0.7rem;
-                letter-spacing: 2px;
-                padding: 0.4rem 0.9rem;
+                font-size: 0.66rem;
+                letter-spacing: 1px;
+                padding: 0.35rem 0.8rem;
             }
 
             .hs-title {
-                font-size: clamp(1.8rem, 9vw, 2.5rem);
+                font-size: clamp(1.75rem, 8.5vw, 2.35rem);
             }
 
             .hs-sub {
@@ -2839,6 +3083,11 @@
                 font-size: 1rem;
             }
 
+            /* Visits */
+            .visit-card {
+                flex: 0 0 92%;
+            }
+
             /* Stats 2 colonnes → 1 colonne sur très petit écran */
             .stats-grid {
                 grid-template-columns: 1fr;
@@ -2846,7 +3095,7 @@
 
             /* Boutons */
             .btn {
-                padding: 0.85rem 1.8rem;
+                padding: 0.85rem 1.6rem;
                 font-size: 0.88rem;
             }
 
@@ -2889,14 +3138,15 @@
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
             <div class="nav-controls">
-                <div class="lang-switch" id="langSwitch">
-                    <button class="lang-btn active" onclick="changeLang('fr')">FR</button>
-                    <button class="lang-btn" onclick="changeLang('en')">EN</button>
+                <div class="lang-switch" id="langSwitch" role="group" aria-label="Sélecteur de langue">
+                    <button type="button" class="lang-btn active" data-lang="fr" onclick="changeLang('fr')">FR</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="changeLang('en')">EN</button>
+                    <button type="button" class="lang-btn" data-lang="pt" onclick="changeLang('pt')">PT</button>
                 </div>
-                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
                     <i class="fas fa-moon" id="theme-icon"></i>
                 </button>
-                <button class="hamburger" id="hamburger" aria-label="Menu">
+                <button type="button" class="hamburger" id="hamburger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -2904,8 +3154,8 @@
     </nav>
 
     <div class="nav-overlay" id="navOverlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="close-menu" id="closeMenu">&times;</button>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile">
+        <button type="button" class="close-menu" id="closeMenu" aria-label="Fermer le menu">&times;</button>
         <ul>
             <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
             <li><a href="#about" data-i18n="nav.about">À propos</a></li>
@@ -2918,6 +3168,14 @@
             <li><a href="#careers" data-i18n="nav.careers">Carrières</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <div class="mobile-lang-section">
+            <span class="mobile-lang-label" data-i18n="nav.language">Langue</span>
+            <div class="mobile-lang-buttons" role="group" aria-label="Choix de la langue">
+                <button type="button" class="mobile-lang-btn active" data-lang="fr" onclick="changeLang('fr')">Français</button>
+                <button type="button" class="mobile-lang-btn" data-lang="en" onclick="changeLang('en')">English</button>
+                <button type="button" class="mobile-lang-btn" data-lang="pt" onclick="changeLang('pt')">Português</button>
+            </div>
+        </div>
     </div>
 
     <!-- ===== HERO MULTI-SLIDES (IQVIA-style) ===== -->
@@ -2931,14 +3189,13 @@
             <!-- Overlay : Voile sombre "respirant" style médical -->
             <div class="hero-overlay hs-overlay-medical"></div>
             <div class="hero-slide-inner">
-                <div class="hs-eyebrow">ICH-GCP Compliant &nbsp;·&nbsp; 06+ African Countries</div>
-                <h1 class="hs-title">The clinical trial<br>partner Africa<br><em>has been waiting for.</em></h1>
-                <p class="hs-sub">Independent oversight. Rigorous monitoring. Built for Africa — at global standards.
-                </p>
+                <div class="hs-eyebrow" data-i18n="hero.s1.eyebrow">Conforme ICH-GCP · 06+ Pays Africains</div>
+                <h1 class="hs-title" data-i18n-html="hero.s1.title">Le partenaire d'essais<br>cliniques que l'Afrique<br><em>attendait.</em></h1>
+                <p class="hs-sub" data-i18n="hero.s1.sub">Supervision indépendante. Monitoring rigoureux. Conçu pour l'Afrique — aux standards internationaux.</p>
                 <div class="hs-cta-row">
-                    <a href="#contact" class="btn btn-primary"><span>Start a Conversation</span><i
+                    <a href="#contact" class="btn btn-primary"><span data-i18n="hero.s1.cta1">Démarrer une Discussion</span><i
                             class="fas fa-arrow-right"></i></a>
-                    <a href="#services" class="hs-link">Explore our services <i class="fas fa-chevron-right"></i></a>
+                    <a href="#services" class="hs-link"><span data-i18n="hero.s1.cta2">Explorer nos services</span> <i class="fas fa-chevron-right"></i></a>
                 </div>
             </div>
         </div>
@@ -2946,17 +3203,16 @@
         <!-- ══ SLIDE 2 : Laboratoire (Unsplash libre de droit) ══ -->
         <div class="hero-slide" id="hslide-1">
             <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=85"
-                class="hero-bg-img" alt="Clinical research laboratory" loading="lazy" />
+                class="hero-bg-img" alt="Laboratoire de recherche clinique" loading="lazy" />
             <div class="hero-overlay hs-overlay-medical"></div>
             <div class="hero-slide-inner">
-                <div class="hs-eyebrow">Precision Science &nbsp;·&nbsp; Phase I → IV</div>
-                <h2 class="hs-title">From first patient in<br>to database lock —<br><em>we own every step.</em></h2>
-                <p class="hs-sub">Full-service clinical trial management: monitoring, data, regulatory. One partner
-                    across all your African sites.</p>
+                <div class="hs-eyebrow" data-i18n="hero.s2.eyebrow">Science de Précision · Phase I → IV</div>
+                <h2 class="hs-title" data-i18n-html="hero.s2.title">Du premier patient inclus<br>au gel de base —<br><em>nous maîtrisons chaque étape.</em></h2>
+                <p class="hs-sub" data-i18n="hero.s2.sub">Gestion complète des essais cliniques : monitoring, données, réglementaire. Un partenaire unique sur tous vos sites africains.</p>
                 <div class="hs-cta-row">
-                    <a href="#services" class="btn btn-primary"><span>Our Services</span><i
+                    <a href="#services" class="btn btn-primary"><span data-i18n="hero.s2.cta1">Nos Services</span><i
                             class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="hs-link">Request a proposal <i class="fas fa-chevron-right"></i></a>
+                    <a href="#contact" class="hs-link"><span data-i18n="hero.s2.cta2">Demander une proposition</span> <i class="fas fa-chevron-right"></i></a>
                 </div>
             </div>
         </div>
@@ -2964,35 +3220,34 @@
         <!-- ══ SLIDE 3 : Réseau africain (Unsplash libre de droit) ══ -->
         <div class="hero-slide" id="hslide-2">
             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=85"
-                class="hero-bg-img" alt="African clinical research network" loading="lazy" />
+                class="hero-bg-img" alt="Réseau africain de recherche clinique" loading="lazy" />
             <div class="hero-overlay hs-overlay-medical"></div>
             <div class="hero-slide-inner">
-                <div class="hs-eyebrow">30+ Qualified Sites &nbsp;·&nbsp; 06 Countries</div>
-                <h2 class="hs-title">06 countries.<br>30 sites.<br><em>1 standard.</em></h2>
-                <p class="hs-sub">The largest pre-qualified clinical trial site network in sub-Saharan Africa — ready to
-                    recruit.</p>
+                <div class="hs-eyebrow" data-i18n="hero.s3.eyebrow">30+ Sites Qualifiés · 06+ Pays</div>
+                <h2 class="hs-title" data-i18n-html="hero.s3.title">06+ pays.<br>30+ sites.<br><em>1 seul standard.</em></h2>
+                <p class="hs-sub" data-i18n="hero.s3.sub">Un réseau de centres d'essais cliniques pré-qualifiés en Afrique subsaharienne — prêts à recruter.</p>
                 <div class="hs-cta-row">
-                    <a href="#visits" class="btn btn-primary"><span>See Our Network</span><i
+                    <a href="#visits" class="btn btn-primary"><span data-i18n="hero.s3.cta1">Voir Notre Réseau</span><i
                             class="fas fa-arrow-right"></i></a>
-                    <a href="#regions" class="hs-link">Geographic coverage <i class="fas fa-chevron-right"></i></a>
+                    <a href="#africa" class="hs-link"><span data-i18n="hero.s3.cta2">Couverture géographique</span> <i class="fas fa-chevron-right"></i></a>
                 </div>
             </div>
         </div>
 
         <!-- Indicateurs + barre de progression -->
         <div class="hero-indicators">
-            <button class="h-dot active" data-hslide="0"></button>
-            <button class="h-dot" data-hslide="1"></button>
-            <button class="h-dot" data-hslide="2"></button>
+            <button type="button" class="h-dot active" data-hslide="0" aria-label="Slide 1"></button>
+            <button type="button" class="h-dot" data-hslide="1" aria-label="Slide 2"></button>
+            <button type="button" class="h-dot" data-hslide="2" aria-label="Slide 3"></button>
         </div>
         <div class="hero-progress-bar">
             <div class="hero-progress-fill" id="heroProgressFill"></div>
         </div>
 
         <!-- Flèches nav -->
-        <button class="hero-nav-btn prev" onclick="moveHeroSlide(-1)" aria-label="Précédent"><i
+        <button type="button" class="hero-nav-btn prev" onclick="moveHeroSlide(-1)" aria-label="Précédent"><i
                 class="fas fa-chevron-left"></i></button>
-        <button class="hero-nav-btn next" onclick="moveHeroSlide(1)" aria-label="Suivant"><i
+        <button type="button" class="hero-nav-btn next" onclick="moveHeroSlide(1)" aria-label="Suivant"><i
                 class="fas fa-chevron-right"></i></button>
 
 
@@ -3003,7 +3258,7 @@
     <!-- ===== ABOUT ===== -->
 
     <!-- WAVE separator -->
-    <div class="wave-separator" style="background:var(--bg-primary)">
+    <div class="wave-separator" style="background:#030f23">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
             <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--bg-secondary)" />
         </svg>
@@ -3105,52 +3360,52 @@
                     conformité, qualité et résultats probants</p>
             </div>
             <div class="services-grid">
-                <div class="service-card reveal" onclick="openDrawer('s1')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s1')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s1')">
                     <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
                     <h3 data-i18n="services.1.title">Monitoring Clinique</h3>
                     <p data-i18n="services.1.desc">Services de monitoring sur site et à distance assurant la conformité
                         au protocole, l'intégrité des données et la sécurité des patients.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
-                <div class="service-card reveal" onclick="openDrawer('s2')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s2')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s2')">
                     <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
                     <h3 data-i18n="services.2.title">Coordination d'Essais</h3>
                     <p data-i18n="services.2.desc">Coordination stratégique d'essais multicentriques à travers les sites
                         africains, gestion de la logistique et des délais.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
-                <div class="service-card reveal" onclick="openDrawer('s3')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s3')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s3')">
                     <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
                     <h3 data-i18n="services.3.title">Assurance Qualité</h3>
                     <p data-i18n="services.3.desc">Processus QA/QC rigoureux, support d'audit et conformité
                         réglementaire selon ICH-GCP et réglementations locales.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
-                <div class="service-card reveal" onclick="openDrawer('s4')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s4')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s4')">
                     <div class="service-icon"><i class="fas fa-file-medical-alt"></i></div>
                     <h3 data-i18n="services.4.title">Affaires Réglementaires</h3>
                     <p data-i18n="services.4.desc">Navigation experte des paysages réglementaires africains, soumissions
                         aux comités d'éthique et processus d'approbation.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
-                <div class="service-card reveal" onclick="openDrawer('s5')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s5')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s5')">
                     <div class="service-icon"><i class="fas fa-users"></i></div>
                     <h3 data-i18n="services.5.title">Gestion de Sites</h3>
                     <p data-i18n="services.5.desc">Sélection, qualification et gestion de sites d'essais cliniques avec
                         réseaux établis dans 06+ pays africains.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
-                <div class="service-card reveal" onclick="openDrawer('s6')">
+                <div class="service-card reveal" role="button" tabindex="0" onclick="openDrawer('s6')" onkeydown="if(event.key==='Enter'||event.key===' ')openDrawer('s6')">
                     <div class="service-icon"><i class="fas fa-chart-line"></i></div>
                     <h3 data-i18n="services.6.title">Gestion des Données</h3>
                     <p data-i18n="services.6.desc">Systèmes avancés de collecte, validation et gestion des données
                         assurant des données d'essai précises et conformes.</p>
-                    <span class="service-link" data-i18n="services.learn">En Savoir Plus <i
+                    <span class="service-link"><span data-i18n="services.learn">En Savoir Plus</span> <i
                             class="fas fa-arrow-right"></i></span>
                 </div>
             </div>
@@ -3186,87 +3441,78 @@
             </div>
             <div class="visits-carousel-wrapper">
                 <div class="visits-carousel-track" id="visitsCarousel">
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('District de Santé de New-Bell', 'Douala, Cameroun', 'Un centre de santé de référence spécialisé dans les études épidémiologiques et cliniques. Équipé pour les essais de phase II et III avec une large cohorte de patients diversifiée.', 'assets/images/img6.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v1')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v1')">
                         <div class="visit-image-wrapper">
                             <img class="visit-image" src="assets/images/img6.jpeg"
                                 alt="District de Santé de New-Bell" />
                         </div>
                         <div class="visit-info">
-                            <h4>District de Santé de New-Bell</h4>
-                            <p>Douala, Cameroun</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> Cameroun</span>
+                            <h4 data-i18n="visits.v1.title">District de Santé de New-Bell</h4>
+                            <p data-i18n="visits.v1.loc">Douala, Cameroun</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v1.country">Cameroun</span></span>
                         </div>
-                        <span class="visit-badge">Site visité</span>
+                        <span class="visit-badge" data-i18n="visits.badge.visited">Site visité</span>
                     </div>
 
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('District de Santé de Deido', 'Douala, Cameroun', 'Institution de santé majeure reconnue pour son expertise en médecine tropicale et essais multicentriques. Dispose de laboratoires modernes et d\'un personnel hautement qualifié.', 'assets/images/img5.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v2')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v2')">
                         <div class="visit-image-wrapper">
                             <img class="visit-image" src="assets/images/img5.jpeg" alt="District de Santé de Deido" />
                         </div>
                         <div class="visit-info">
-                            <h4>District de Santé de Deido</h4>
-                            <p>Douala, Cameroun</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> Cameroun</span>
+                            <h4 data-i18n="visits.v2.title">District de Santé de Deido</h4>
+                            <p data-i18n="visits.v2.loc">Douala, Cameroun</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v2.country">Cameroun</span></span>
                         </div>
-                        <span class="visit-badge">Site visité</span>
+                        <span class="visit-badge" data-i18n="visits.badge.visited">Site visité</span>
                     </div>
 
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('BCRH Mother and Baby Hospital', 'Cameroun', 'Hôpital spécialisé dans la santé maternelle et infantile. Idéal pour les études observationnelles pédiatriques et les essais cliniques liés à la néonatalogie.', 'assets/images/img8.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v3')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v3')">
                         <div class="visit-image-wrapper">
                             <img class="visit-image" src="assets/images/img8.jpeg"
                                 alt="BCRH Mother and Baby Hospital - Centre de recherche clinique" />
-
                         </div>
                         <div class="visit-info">
-                            <h4>BCRH Mother and Baby Hospital</h4>
-                            <p>Kenya</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> Kenya</span>
+                            <h4 data-i18n="visits.v3.title">BCRH Mother and Baby Hospital</h4>
+                            <p data-i18n="visits.v3.loc">Kenya</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v3.country">Kenya</span></span>
                         </div>
-                        <span class="visit-badge">Site visité</span>
+                        <span class="visit-badge" data-i18n="visits.badge.visited">Site visité</span>
                     </div>
 
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('Butere County Hospital', 'Butere, Kenya', 'Un partenaire de recherche stratégique en Afrique de l\'Est avec un accès rapide aux communautés rurales pour des études à large échelle et des interventions en santé publique.', 'assets/images/img9.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v4')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v4')">
                         <div class="visit-image-wrapper">
                             <img class="visit-image" src="assets/images/img9.jpeg" alt="Butere County Hospital" />
                         </div>
                         <div class="visit-info">
-                            <h4>Butere County Hospital</h4>
-                            <p>Butere, Kenya</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> Kenya</span>
+                            <h4 data-i18n="visits.v4.title">Butere County Hospital</h4>
+                            <p data-i18n="visits.v4.loc">Butere, Kenya</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v4.country">Kenya</span></span>
                         </div>
-                        <span class="visit-badge">En cours</span>
+                        <span class="visit-badge" data-i18n="visits.badge.ongoing">En cours</span>
                     </div>
 
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('Monitoring de site pour une etude pour améliorer la nutrition chez les enfants de moins de 5 ans', 'KAFRINE, SENEGAL', 'Un partenaire de recherche stratégique en Afrique de l\'Est avec un accès rapide aux communautés rurales pour des études à large échelle et des interventions en santé publique.', 'assets/images/img3.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v5')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v5')">
                         <div class="visit-image-wrapper">
-                            <img class="visit-image" src="assets/images/img4.jpeg" alt="Butere County Hospital" />
+                            <img class="visit-image" src="assets/images/img4.jpeg" alt="Étude nutrition infantile - Kaffrine, Sénégal" />
                         </div>
                         <div class="visit-info">
-                            <h4>Monitoring de site pour une etude pour améliorer la nutrition chez les enfants de moins
-                                de 5 ans</h4>
-                            <p>KAFRINE, SENEGAL</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> SENEGAL</span>
+                            <h4 data-i18n="visits.v5.title">Monitoring de site — Étude sur la nutrition infantile (&lt; 5 ans)</h4>
+                            <p data-i18n="visits.v5.loc">Kaffrine, Sénégal</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v5.country">Sénégal</span></span>
                         </div>
-                        <span class="visit-badge">Site visité</span>
+                        <span class="visit-badge" data-i18n="visits.badge.visited">Site visité</span>
                     </div>
 
-
-                    <div class="visit-card reveal"
-                        onclick="openVisitModal('MEIRU - Malawi', 'Malawi', 'Malawi Epidemiology and Intervention Research Unit. Une institution renommée pour la recherche sur les maladies non transmissibles avec des données de suivi démographique à long terme.', 'assets/images/img2.jpeg')">
+                    <div class="visit-card reveal" role="button" tabindex="0" onclick="openVisitModal('v6')" onkeydown="if(event.key==='Enter'||event.key===' ')openVisitModal('v6')">
                         <div class="visit-image-wrapper">
                             <img class="visit-image" src="assets/images/img2.jpeg" alt="MEIRU - Malawi" />
                         </div>
                         <div class="visit-info">
-                            <h4>MEIRU - Malawi</h4>
-                            <p>Malawi</p>
-                            <span class="visit-location"><i class="fas fa-map-pin"></i> Malawi</span>
+                            <h4 data-i18n="visits.v6.title">MEIRU - Malawi</h4>
+                            <p data-i18n="visits.v6.loc">Malawi</p>
+                            <span class="visit-location"><i class="fas fa-map-pin"></i> <span data-i18n="visits.v6.country">Malawi</span></span>
                         </div>
-                        <span class="visit-badge">Site visité</span>
+                        <span class="visit-badge" data-i18n="visits.badge.visited">Site visité</span>
                     </div>
                 </div>
             </div>
@@ -3352,7 +3598,7 @@
     <!-- WAVE separator -->
     <div class="wave-separator" style="background:var(--bg-primary)">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--bg-secondary)" />
+            <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--primary-blue)" />
         </svg>
     </div>
     <section class="africa" id="africa">
@@ -3396,7 +3642,7 @@
     <!-- ===== QUALITY ===== -->
 
     <!-- WAVE separator -->
-    <div class="wave-separator" style="background:var(--bg-secondary)">
+    <div class="wave-separator" style="background:var(--dark-bg)">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
             <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--bg-primary)" />
         </svg>
@@ -3568,14 +3814,14 @@
                     l'innovation et l'excellence sont au cœur de nos valeurs. Nous recrutons régulièrement des
                     professionnels de la recherche clinique, des data managers, des régulateurs et des experts en
                     assurance qualité.</p>
-                <p data-i18n="careers.cta">Envoyez votre candidature à <a href="mailto:careers@acuveraclinical.com"
-                        style="color:var(--secondary-blue);">careers@acuveraclinical.com</a> et rejoignez une équipe qui
+                <p data-i18n-html="careers.cta">Envoyez votre candidature à <a href="mailto:careers@acuveraclinical.com"
+                        style="color:var(--accent-ui);font-weight:600;text-decoration:underline;">careers@acuveraclinical.com</a> et rejoignez une équipe qui
                     façonne l'avenir de la santé en Afrique.</p>
-                <div class="btn btn-primary" style="display:inline-flex;"
-                    onclick="window.open('mailto:careers@acuveraclinical.com?subject=Candidature%20Acuvera%20Clinical')">
+                <a class="btn btn-solid" style="display:inline-flex;"
+                    href="mailto:careers@acuveraclinical.com?subject=Candidature%20Acuvera%20Clinical">
                     <span data-i18n="careers.button">Postuler maintenant</span>
                     <i class="fas fa-paper-plane"></i>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -3621,30 +3867,30 @@
                 <div class="contact-form reveal">
                     <form id="contactForm" novalidate>
                         <div class="form-group" id="nameGroup">
-                            <label data-i18n="form.name">Nom Complet</label>
-                            <input type="text" id="fullName" required placeholder="John Doe" />
+                            <label for="fullName" data-i18n="form.name">Nom Complet</label>
+                            <input type="text" id="fullName" required placeholder="Dr. Jean Dupont" data-i18n-placeholder="form.placeholder.name" />
                             <div class="form-error" data-i18n="form.error.name">Veuillez entrer votre nom complet.</div>
                         </div>
                         <div class="form-group" id="emailGroup">
-                            <label data-i18n="form.email">Adresse Email</label>
-                            <input type="email" id="emailAddr" required placeholder="john@company.com" />
+                            <label for="emailAddr" data-i18n="form.email">Adresse Email</label>
+                            <input type="email" id="emailAddr" required placeholder="nom@organisation.com" data-i18n-placeholder="form.placeholder.email" />
                             <div class="form-error" data-i18n="form.error.email">Veuillez entrer une adresse email
                                 valide.</div>
                         </div>
                         <div class="form-group" id="companyGroup">
-                            <label data-i18n="form.company">Entreprise/Organisation</label>
-                            <input type="text" id="companyName" required placeholder="Votre entreprise" />
+                            <label for="companyName" data-i18n="form.company">Entreprise/Organisation</label>
+                            <input type="text" id="companyName" required placeholder="Votre entreprise" data-i18n-placeholder="form.placeholder.company" />
                             <div class="form-error" data-i18n="form.error.company">Veuillez indiquer votre organisation.
                             </div>
                         </div>
                         <div class="form-group" id="messageGroup">
-                            <label data-i18n="form.message">Message</label>
+                            <label for="msgContent" data-i18n="form.message">Message</label>
                             <textarea id="msgContent" required
-                                placeholder="Dites-nous en plus sur votre projet..."></textarea>
+                                placeholder="Dites-nous en plus sur votre projet..." data-i18n-placeholder="form.placeholder.message"></textarea>
                             <div class="form-error" data-i18n="form.error.message">Le message doit contenir au moins 10
                                 caractères.</div>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                        <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">
                             <span data-i18n="form.submit">Envoyer le Message</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
@@ -3659,7 +3905,7 @@
     <!-- WAVE separator -->
     <div class="wave-separator" style="background:var(--bg-secondary)">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--bg-primary)" />
+            <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--dark-bg)" />
         </svg>
     </div>
     <footer>
@@ -3712,16 +3958,17 @@
                     <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
-                <span class="footer-dev-credit">Site par <a href="https://labographie.vercel.app" target="_blank"
+                <span class="footer-dev-credit"><span data-i18n="footer.credit">Site par</span> <a href="https://labographie-web.vercel.app" target="_blank"
                         rel="noopener noreferrer">LaboGraphie</a></span>
             </div>
         </div>
     </footer>
 
     <!-- ===== WHATSAPP FLOAT ===== -->
-    <div class="whatsapp-float"
-        onclick="window.open('https://wa.me/237655519536?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20de%20recherche%20clinique%20avec%20Acuvera%20Clinical.','_blank')"
-        title="Contactez-nous sur WhatsApp"><i class="fab fa-whatsapp"></i></div>
+    <a class="whatsapp-float"
+        href="https://wa.me/237655519536?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20de%20recherche%20clinique%20avec%20Acuvera%20Clinical."
+        target="_blank" rel="noopener noreferrer" aria-label="Contactez-nous sur WhatsApp"
+        title="Contactez-nous sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
     <!-- ===== MODAL VISITS ===== -->
     <div class="modal-overlay" id="visitModalOverlay" onclick="closeVisitModal(event)">
@@ -3753,19 +4000,41 @@
     <!-- ===== SCRIPTS ===== -->
     <script>
         // =========================================
-        // 1. TRADUCTIONS (FR/EN complètes)
+        // 1. TRADUCTIONS COMPLÈTES (FR / EN / PT)
         // =========================================
         const translations = {
             fr: {
-                'hero.badge': 'Leader de la Recherche Clinique en Afrique',
-                'hero.title': 'Excellence dans la Supervision des Essais Cliniques',
-                'hero.subtitle': 'Services indépendants de surveillance et coordination pour industries pharmaceutiques, CRO et institutions de recherche worldwide',
-                'hero.slogan': '"Innover la Recherche, Garantir les Résultats"',
-                'hero.cta.primary': 'Démarrer votre Projet',
+                'meta.title': 'Acuvera Clinical | CRO Indépendant pour Essais Cliniques',
+                'nav.home': 'Accueil',
+                'nav.about': 'À propos',
+                'nav.services': 'Services',
+                'nav.visits': 'Visites',
+                'nav.therapeutic': 'Expertises',
+                'nav.geographic': 'Couverture',
+                'nav.quality': 'Qualité',
+                'nav.policies': 'Politiques',
+                'nav.careers': 'Carrières',
+                'nav.contact': 'Contact',
+                'nav.language': 'Langue',
+                'hero.s1.eyebrow': 'Conforme ICH-GCP · 06+ Pays Africains',
+                'hero.s1.title': "Le partenaire d'essais<br>cliniques que l'Afrique<br><em>attendait.</em>",
+                'hero.s1.sub': "Supervision indépendante. Monitoring rigoureux. Conçu pour l'Afrique — aux standards internationaux.",
+                'hero.s1.cta1': 'Démarrer une Discussion',
+                'hero.s1.cta2': 'Explorer nos services',
+                'hero.s2.eyebrow': 'Science de Précision · Phase I → IV',
+                'hero.s2.title': 'Du premier patient inclus<br>au gel de base —<br><em>nous maîtrisons chaque étape.</em>',
+                'hero.s2.sub': 'Gestion complète des essais cliniques : monitoring, données, réglementaire. Un partenaire unique sur tous vos sites africains.',
+                'hero.s2.cta1': 'Nos Services',
+                'hero.s2.cta2': 'Demander une proposition',
+                'hero.s3.eyebrow': '30+ Sites Qualifiés · 06+ Pays',
+                'hero.s3.title': '06+ pays.<br>30+ sites.<br><em>1 seul standard.</em>',
+                'hero.s3.sub': "Un réseau de centres d'essais cliniques pré-qualifiés en Afrique subsaharienne — prêts à recruter.",
+                'hero.s3.cta1': 'Voir Notre Réseau',
+                'hero.s3.cta2': 'Couverture géographique',
                 'about.tag': 'À Propos',
                 'about.title': 'Allier Standards Globaux et Excellence Africaine',
-                'about.p1': 'Acuvera Clinical est dédiée à fournir des services indépendants de surveillance et coordination d\'essais cliniques à travers le continent africain. Nous combinons expertise réglementaire internationale et connaissance locale approfondie.',
-                'about.p2': 'Notre équipe de professionnels expérimentés travaille avec les entreprises pharmaceutiques, CRO, agences gouvernementales et institutions académiques pour transformer la recherche clinique en Afrique.',
+                'about.p1': "Acuvera Clinical est dédiée à fournir des services indépendants de surveillance et coordination d'essais cliniques à travers le continent africain. Nous combinons expertise réglementaire internationale et connaissance locale approfondie.",
+                'about.p2': "Notre équipe de professionnels expérimentés travaille avec les entreprises pharmaceutiques, CRO, agences gouvernementales et institutions académiques pour transformer la recherche clinique en Afrique.",
                 'stats.countries': 'Pays',
                 'stats.trials': 'Essais Gérés',
                 'stats.success': 'Taux de Succès',
@@ -3773,24 +4042,44 @@
                 'services.title': 'Solutions Complètes de Recherche Clinique',
                 'services.subtitle': 'Des services de bout en bout pour assurer conformité, qualité et résultats probants',
                 'services.1.title': 'Monitoring Clinique',
-                'services.1.desc': 'Services de monitoring sur site et à distance assurant la conformité au protocole, l\'intégrité des données et la sécurité des patients.',
-                'services.2.title': 'Coordination d\'Essais',
-                'services.2.desc': 'Coordination stratégique d\'essais multicentriques à travers les sites africains, gestion de la logistique et des délais.',
+                'services.1.desc': "Services de monitoring sur site et à distance assurant la conformité au protocole, l'intégrité des données et la sécurité des patients.",
+                'services.2.title': "Coordination d'Essais",
+                'services.2.desc': "Coordination stratégique d'essais multicentriques à travers les sites africains, gestion de la logistique et des délais.",
                 'services.3.title': 'Assurance Qualité',
-                'services.3.desc': 'Processus QA/QC rigoureux, support d\'audit et conformité réglementaire selon ICH-GCP et réglementations locales.',
+                'services.3.desc': "Processus QA/QC rigoureux, support d'audit et conformité réglementaire selon ICH-GCP et réglementations locales.",
                 'services.4.title': 'Affaires Réglementaires',
-                'services.4.desc': 'Navigation experte des paysages réglementaires africains, soumissions aux comités d\'éthique et processus d\'approbation.',
+                'services.4.desc': "Navigation experte des paysages réglementaires africains, soumissions aux comités d'éthique et processus d'approbation.",
                 'services.5.title': 'Gestion de Sites',
-                'services.5.desc': 'Sélection, qualification et gestion de sites d\'essais cliniques avec réseaux établis dans 06+ pays africains.',
+                'services.5.desc': "Sélection, qualification et gestion de sites d'essais cliniques avec réseaux établis dans 06+ pays africains.",
                 'services.6.title': 'Gestion des Données',
-                'services.6.desc': 'Systèmes avancés de collecte, validation et gestion des données assurant des données d\'essai précises et conformes.',
+                'services.6.desc': "Systèmes avancés de collecte, validation et gestion des données assurant des données d'essai précises et conformes.",
                 'services.learn': 'En Savoir Plus',
                 'visits.tag': 'Nos Visites de Sites',
                 'visits.title': 'Nos Centres de Recherche Partenaires',
-                'visits.subtitle': 'Des institutions de santé de référence à travers l\'Afrique',
-                'visits.note': 'D\'autres sites sont en cours de qualification. Contactez-nous pour plus d\'informations.',
+                'visits.subtitle': "Des institutions de santé de référence à travers l'Afrique",
+                'visits.note': "D'autres sites sont en cours de qualification. Contactez-nous pour plus d'informations.",
+                'visits.badge.visited': 'Site visité',
+                'visits.badge.ongoing': 'En cours',
+                'visits.v1.title': 'District de Santé de New-Bell',
+                'visits.v1.loc': 'Douala, Cameroun',
+                'visits.v1.country': 'Cameroun',
+                'visits.v2.title': 'District de Santé de Deido',
+                'visits.v2.loc': 'Douala, Cameroun',
+                'visits.v2.country': 'Cameroun',
+                'visits.v3.title': 'BCRH Mother and Baby Hospital',
+                'visits.v3.loc': 'Kenya',
+                'visits.v3.country': 'Kenya',
+                'visits.v4.title': 'Butere County Hospital',
+                'visits.v4.loc': 'Butere, Kenya',
+                'visits.v4.country': 'Kenya',
+                'visits.v5.title': 'Monitoring de site — Étude sur la nutrition infantile (< 5 ans)',
+                'visits.v5.loc': 'Kaffrine, Sénégal',
+                'visits.v5.country': 'Sénégal',
+                'visits.v6.title': 'MEIRU - Malawi',
+                'visits.v6.loc': 'Malawi',
+                'visits.v6.country': 'Malawi',
                 'therapeutic.tag': 'Expertises Thérapeutiques',
-                'therapeutic.title': 'Domaines d\'Excellence',
+                'therapeutic.title': "Domaines d'Excellence",
                 'therapeutic.subtitle': 'Nous intervenons dans un large éventail de pathologies avec une approche personnalisée',
                 'therapeutic.card1.title': 'Cardiologie',
                 'therapeutic.card1.desc': 'Essais cliniques en hypertension, insuffisance cardiaque, maladies coronariennes.',
@@ -3806,24 +4095,24 @@
                 'therapeutic.card6.desc': 'Grossesse, santé maternelle, oncologie gynécologique.',
                 'africa.tag': 'Couverture Géographique',
                 'africa.title': 'Présence Panafricaine',
-                'africa.subtitle': 'Une implantation stratégique dans les principales régions d\'Afrique',
-                'africa.1.title': 'Afrique de l\'Ouest',
-                'africa.1.desc': 'Sénégal, Côte d\'Ivoire, Ghana, Nigeria',
-                'africa.2.title': 'Afrique de l\'Est',
+                'africa.subtitle': "Une implantation stratégique dans les principales régions d'Afrique",
+                'africa.1.title': "Afrique de l'Ouest",
+                'africa.1.desc': "Sénégal, Côte d'Ivoire, Ghana, Nigeria",
+                'africa.2.title': "Afrique de l'Est",
                 'africa.2.desc': 'Kenya, Ouganda, Tanzanie, Éthiopie',
                 'africa.3.title': 'Afrique Australe',
-                'africa.3.desc': 'Afrique du Sud, Botswana, Zambie',
-                'africa.4.title': 'Afrique du Nord',
-                'africa.4.desc': 'Maroc, Égypte, Tunisie',
+                'africa.3.desc': 'Afrique du Sud, Malawi, Botswana, Zambie',
+                'africa.4.title': 'Afrique Centrale & du Nord',
+                'africa.4.desc': 'Cameroun, Maroc, Égypte, Tunisie',
                 'quality.tag': 'Qualité & Conformité',
                 'quality.title': 'Notre Engagement Qualité',
-                'quality.subtitle': 'Des standards rigoureux pour garantir l\'intégrité et la fiabilité de vos essais',
+                'quality.subtitle': "Des standards rigoureux pour garantir l'intégrité et la fiabilité de vos essais",
                 'quality.1.title': 'Certifications Internationales',
                 'quality.1.desc': 'Nous respectons les normes ICH-GCP, ISO 9001 et les bonnes pratiques cliniques.',
                 'quality.2.title': 'Gestion des Risques',
-                'quality.2.desc': 'Une approche proactive pour identifier, évaluer et atténuer les risques tout au long de l\'essai.',
+                'quality.2.desc': "Une approche proactive pour identifier, évaluer et atténuer les risques tout au long de l'essai.",
                 'quality.3.title': 'Audits Internes',
-                'quality.3.desc': 'Des audits réguliers pour garantir la conformité et l\'amélioration continue.',
+                'quality.3.desc': "Des audits réguliers pour garantir la conformité et l'amélioration continue.",
                 'quality.4.title': 'Protection des Données',
                 'quality.4.desc': 'Conformité au RGPD et aux lois locales sur la protection des données personnelles.',
                 'policies.tag': 'Nos Politiques',
@@ -3834,8 +4123,8 @@
                 'policies.2.title': 'Lutte contre la Corruption',
                 'policies.2.desc': 'Procédures strictes pour prévenir et détecter tout acte de corruption.',
                 'policies.3.title': 'Alerte Éthique (Whistleblowing)',
-                'policies.3.desc': 'Dispositif sécurisé permettant de signaler tout comportement contraire à l\'éthique.',
-                'policies.4.title': 'Code d\'Éthique',
+                'policies.3.desc': "Dispositif sécurisé permettant de signaler tout comportement contraire à l'éthique.",
+                'policies.4.title': "Code d'Éthique",
                 'policies.4.desc': 'Un référentiel des valeurs et comportements attendus chez Acuvera Clinical.',
                 'policies.5.title': 'Sauvegarde (Safeguarding)',
                 'policies.5.desc': 'Protection des populations vulnérables et des participants aux essais cliniques.',
@@ -3848,8 +4137,8 @@
                 'careers.tag': 'Carrières',
                 'careers.title': 'Rejoignez notre Équipe',
                 'careers.subtitle': 'Nous cherchons des talents passionnés par la recherche clinique en Afrique',
-                'careers.desc': 'Acuvera Clinical offre un environnement dynamique et multiculturel où l\'innovation et l\'excellence sont au cœur de nos valeurs. Nous recrutons régulièrement des professionnels de la recherche clinique, des data managers, des régulateurs et des experts en assurance qualité.',
-                'careers.cta': 'Envoyez votre candidature à careers@acuveraclinical.com et rejoignez une équipe qui façonne l\'avenir de la santé en Afrique.',
+                'careers.desc': "Acuvera Clinical offre un environnement dynamique et multiculturel où l'innovation et l'excellence sont au cœur de nos valeurs. Nous recrutons régulièrement des professionnels de la recherche clinique, des data managers, des régulateurs et des experts en assurance qualité.",
+                'careers.cta': 'Envoyez votre candidature à <a href="mailto:careers@acuveraclinical.com" style="color:var(--accent-ui);font-weight:600;text-decoration:underline;">careers@acuveraclinical.com</a> et rejoignez une équipe qui façonne l\'avenir de la santé en Afrique.',
                 'careers.button': 'Postuler maintenant',
                 'contact.tag': 'Contactez-nous',
                 'contact.title': 'Discutons de votre Prochain Essai Clinique',
@@ -3861,27 +4150,23 @@
                 'form.email': 'Adresse Email',
                 'form.company': 'Entreprise/Organisation',
                 'form.message': 'Message',
+                'form.placeholder.name': 'Dr. Jean Dupont',
+                'form.placeholder.email': 'nom@organisation.com',
+                'form.placeholder.company': 'Votre entreprise',
+                'form.placeholder.message': 'Dites-nous en plus sur votre projet...',
                 'form.submit': 'Envoyer le Message',
                 'form.error.name': 'Veuillez entrer votre nom complet.',
                 'form.error.email': 'Veuillez entrer une adresse email valide.',
                 'form.error.company': 'Veuillez indiquer votre organisation.',
                 'form.error.message': 'Le message doit contenir au moins 10 caractères.',
-                'nav.home': 'Accueil',
-                'nav.about': 'À propos',
-                'nav.services': 'Services',
-                'nav.visits': 'Visites',
-                'nav.therapeutic': 'Expertises',
-                'nav.geographic': 'Couverture',
-                'nav.quality': 'Qualité',
-                'nav.policies': 'Politiques',
-                'nav.careers': 'Carrières',
-                'nav.contact': 'Contact',
-                'footer.desc': 'Innover la Recherche, Garantir les Résultats. Votre partenaire de confiance pour l\'excellence des essais cliniques en Afrique.',
+                'form.toast.error': 'Veuillez corriger les champs en rouge.',
+                'form.toast.success': 'Message envoyé avec succès !',
+                'footer.desc': "Innover la Recherche, Garantir les Résultats. Votre partenaire de confiance pour l'excellence des essais cliniques en Afrique.",
                 'footer.services': 'Services',
                 'footer.company': 'Entreprise',
                 'footer.legal': 'Légal',
                 'footer.link1': 'Monitoring Clinique',
-                'footer.link2': 'Coordination d\'Essais',
+                'footer.link2': "Coordination d'Essais",
                 'footer.link3': 'Assurance Qualité',
                 'footer.link4': 'Affaires Réglementaires',
                 'footer.link5': 'À Propos',
@@ -3889,23 +4174,48 @@
                 'footer.link7': 'Politiques',
                 'footer.link8': 'Contact',
                 'footer.link9': 'Politique de Confidentialité',
-                'footer.link10': 'Conditions d\'Utilisation',
+                'footer.link10': "Conditions d'Utilisation",
                 'footer.link11': 'Politique des Cookies',
-                'footer.rights': 'Tous droits réservés.'
+                'footer.rights': 'Tous droits réservés.',
+                'footer.credit': 'Site par',
+                'drawer.keypoints': 'Points clés',
+                'drawer.discuss': 'Discuter de ce service'
             },
             en: {
-                'hero.badge': 'Leading Clinical Research in Africa',
-                'hero.title': 'Excellence in Clinical Trial Oversight',
-                'hero.subtitle': 'Independent monitoring and coordination services for pharmaceutical industries, CROs, and research institutions worldwide',
-                'hero.slogan': '"Innovating Research, Ensuring Results"',
-                'hero.cta.primary': 'Start Your Project',
+                'meta.title': 'Acuvera Clinical | Independent CRO for Clinical Trials in Africa',
+                'nav.home': 'Home',
+                'nav.about': 'About',
+                'nav.services': 'Services',
+                'nav.visits': 'Visits',
+                'nav.therapeutic': 'Expertise',
+                'nav.geographic': 'Coverage',
+                'nav.quality': 'Quality',
+                'nav.policies': 'Policies',
+                'nav.careers': 'Careers',
+                'nav.contact': 'Contact',
+                'nav.language': 'Language',
+                'hero.s1.eyebrow': 'ICH-GCP Compliant · 06+ African Countries',
+                'hero.s1.title': 'The clinical trial<br>partner Africa<br><em>has been waiting for.</em>',
+                'hero.s1.sub': 'Independent oversight. Rigorous monitoring. Built for Africa — at global standards.',
+                'hero.s1.cta1': 'Start a Conversation',
+                'hero.s1.cta2': 'Explore our services',
+                'hero.s2.eyebrow': 'Precision Science · Phase I → IV',
+                'hero.s2.title': 'From first patient in<br>to database lock —<br><em>we own every step.</em>',
+                'hero.s2.sub': 'Full-service clinical trial management: monitoring, data, regulatory. One partner across all your African sites.',
+                'hero.s2.cta1': 'Our Services',
+                'hero.s2.cta2': 'Request a proposal',
+                'hero.s3.eyebrow': '30+ Qualified Sites · 06+ Countries',
+                'hero.s3.title': '06+ countries.<br>30+ sites.<br><em>1 standard.</em>',
+                'hero.s3.sub': 'A pre-qualified clinical trial site network across sub-Saharan Africa — ready to recruit.',
+                'hero.s3.cta1': 'See Our Network',
+                'hero.s3.cta2': 'Geographic coverage',
                 'about.tag': 'About Us',
                 'about.title': 'Bridging Global Standards with African Excellence',
-                'about.p1': 'Acuvera Clinical is dedicated to provide independent clinical trial monitoring and coordination services across the African continent. We combine international regulatory expertise with deep local knowledge.',
+                'about.p1': 'Acuvera Clinical is dedicated to providing independent clinical trial monitoring and coordination services across the African continent. We combine international regulatory expertise with deep local knowledge.',
                 'about.p2': 'Our team of experienced professionals works with pharmaceutical companies, CROs, government agencies, and academic institutions to transform clinical research in Africa.',
                 'stats.countries': 'Countries',
                 'stats.trials': 'Trials Managed',
-                'stats.success': 'Success Rate %',
+                'stats.success': 'Success Rate',
                 'services.tag': 'Our Expertise',
                 'services.title': 'Comprehensive Clinical Research Solutions',
                 'services.subtitle': 'End-to-end services designed to ensure compliance, quality, and successful outcomes',
@@ -3926,6 +4236,26 @@
                 'visits.title': 'Our Partner Research Centers',
                 'visits.subtitle': 'Leading health institutions across Africa',
                 'visits.note': 'More sites are being qualified. Contact us for further information.',
+                'visits.badge.visited': 'Visited site',
+                'visits.badge.ongoing': 'In progress',
+                'visits.v1.title': 'New-Bell Health District',
+                'visits.v1.loc': 'Douala, Cameroon',
+                'visits.v1.country': 'Cameroon',
+                'visits.v2.title': 'Deido Health District',
+                'visits.v2.loc': 'Douala, Cameroon',
+                'visits.v2.country': 'Cameroon',
+                'visits.v3.title': 'BCRH Mother and Baby Hospital',
+                'visits.v3.loc': 'Kenya',
+                'visits.v3.country': 'Kenya',
+                'visits.v4.title': 'Butere County Hospital',
+                'visits.v4.loc': 'Butere, Kenya',
+                'visits.v4.country': 'Kenya',
+                'visits.v5.title': 'Site Monitoring — Child Nutrition Study (Under 5)',
+                'visits.v5.loc': 'Kaffrine, Senegal',
+                'visits.v5.country': 'Senegal',
+                'visits.v6.title': 'MEIRU - Malawi',
+                'visits.v6.loc': 'Malawi',
+                'visits.v6.country': 'Malawi',
                 'therapeutic.tag': 'Therapeutic Expertise',
                 'therapeutic.title': 'Areas of Excellence',
                 'therapeutic.subtitle': 'We cover a wide range of pathologies with a personalized approach',
@@ -3939,19 +4269,19 @@
                 'therapeutic.card4.desc': 'Asthma, COPD, respiratory infections, tuberculosis.',
                 'therapeutic.card5.title': 'Pediatrics',
                 'therapeutic.card5.desc': 'Child health, malnutrition, pediatric infectious diseases.',
-                'therapeutic.card6.title': 'Women\'s Health',
+                'therapeutic.card6.title': "Women's Health",
                 'therapeutic.card6.desc': 'Pregnancy, maternal health, gynecological oncology.',
                 'africa.tag': 'Geographic Coverage',
                 'africa.title': 'Pan-African Presence',
                 'africa.subtitle': 'Strategic footprint in key African regions',
                 'africa.1.title': 'West Africa',
-                'africa.1.desc': 'Senegal, Côte d\'Ivoire, Ghana, Nigeria',
+                'africa.1.desc': "Senegal, Côte d'Ivoire, Ghana, Nigeria",
                 'africa.2.title': 'East Africa',
                 'africa.2.desc': 'Kenya, Uganda, Tanzania, Ethiopia',
                 'africa.3.title': 'Southern Africa',
-                'africa.3.desc': 'South Africa, Botswana, Zambia',
-                'africa.4.title': 'North Africa',
-                'africa.4.desc': 'Morocco, Egypt, Tunisia',
+                'africa.3.desc': 'South Africa, Malawi, Botswana, Zambia',
+                'africa.4.title': 'Central & North Africa',
+                'africa.4.desc': 'Cameroon, Morocco, Egypt, Tunisia',
                 'quality.tag': 'Quality & Compliance',
                 'quality.title': 'Our Quality Commitment',
                 'quality.subtitle': 'Rigorous standards to ensure the integrity and reliability of your trials',
@@ -3986,33 +4316,29 @@
                 'careers.title': 'Join Our Team',
                 'careers.subtitle': 'We are looking for passionate talents in clinical research in Africa',
                 'careers.desc': 'Acuvera Clinical offers a dynamic and multicultural environment where innovation and excellence are at the core of our values. We regularly hire clinical research professionals, data managers, regulators, and quality assurance experts.',
-                'careers.cta': 'Send your application to careers@acuveraclinical.com and join a team shaping the future of healthcare in Africa.',
+                'careers.cta': 'Send your application to <a href="mailto:careers@acuveraclinical.com" style="color:var(--accent-ui);font-weight:600;text-decoration:underline;">careers@acuveraclinical.com</a> and join a team shaping the future of healthcare in Africa.',
                 'careers.button': 'Apply Now',
                 'contact.tag': 'Get in Touch',
-                'contact.title': 'Let\'s Discuss Your Next Clinical Trial',
+                'contact.title': "Let's Discuss Your Next Clinical Trial",
                 'contact.desc': 'Ready to elevate your clinical research in Africa? Our team is here to provide tailored solutions.',
                 'contact.address.label': 'Headquarters',
-                'contact.address.value': 'Yaoundé, Cameroun | Pan-African Operations',
+                'contact.address.value': 'Yaoundé, Cameroon | Pan-African Operations',
                 'contact.email.label': 'Email',
                 'form.name': 'Full Name',
                 'form.email': 'Email Address',
                 'form.company': 'Company/Organization',
                 'form.message': 'Message',
+                'form.placeholder.name': 'Dr. John Doe',
+                'form.placeholder.email': 'name@organization.com',
+                'form.placeholder.company': 'Your organization',
+                'form.placeholder.message': 'Tell us more about your clinical trial project...',
                 'form.submit': 'Send Message',
                 'form.error.name': 'Please enter your full name.',
                 'form.error.email': 'Please enter a valid email address.',
                 'form.error.company': 'Please enter your organization.',
                 'form.error.message': 'Message must be at least 10 characters.',
-                'nav.home': 'Home',
-                'nav.about': 'About',
-                'nav.services': 'Services',
-                'nav.visits': 'Visits',
-                'nav.therapeutic': 'Expertise',
-                'nav.geographic': 'Coverage',
-                'nav.quality': 'Quality',
-                'nav.policies': 'Policies',
-                'nav.careers': 'Careers',
-                'nav.contact': 'Contact',
+                'form.toast.error': 'Please correct the fields highlighted in red.',
+                'form.toast.success': 'Message sent successfully!',
                 'footer.desc': 'Innovating Research, Ensuring Results. Your trusted partner for clinical trial excellence across Africa.',
                 'footer.services': 'Services',
                 'footer.company': 'Company',
@@ -4028,7 +4354,188 @@
                 'footer.link9': 'Privacy Policy',
                 'footer.link10': 'Terms of Service',
                 'footer.link11': 'Cookie Policy',
-                'footer.rights': 'All rights reserved.'
+                'footer.rights': 'All rights reserved.',
+                'footer.credit': 'Website by',
+                'drawer.keypoints': 'Key highlights',
+                'drawer.discuss': 'Discuss this service'
+            },
+            pt: {
+                'meta.title': 'Acuvera Clinical | CRO Independente para Ensaios Clínicos em África',
+                'nav.home': 'Início',
+                'nav.about': 'Sobre',
+                'nav.services': 'Serviços',
+                'nav.visits': 'Visitas',
+                'nav.therapeutic': 'Especialidades',
+                'nav.geographic': 'Cobertura',
+                'nav.quality': 'Qualidade',
+                'nav.policies': 'Políticas',
+                'nav.careers': 'Carreiras',
+                'nav.contact': 'Contato',
+                'nav.language': 'Idioma',
+                'hero.s1.eyebrow': 'Conforme ICH-GCP · 06+ Países Africanos',
+                'hero.s1.title': 'O parceiro de ensaios<br>clínicos que África<br><em>estava à espera.</em>',
+                'hero.s1.sub': 'Supervisão independente. Monitoramento rigoroso. Concebido para África — segundo padrões internacionais.',
+                'hero.s1.cta1': 'Iniciar uma Conversa',
+                'hero.s1.cta2': 'Explorar nossos serviços',
+                'hero.s2.eyebrow': 'Ciência de Precisão · Fase I → IV',
+                'hero.s2.title': 'Do primeiro paciente<br>ao bloqueio da base —<br><em>dominamos cada etapa.</em>',
+                'hero.s2.sub': 'Gestão completa de ensaios clínicos: monitoramento, dados e assuntos regulatórios. Um único parceiro em todos os seus centros africanos.',
+                'hero.s2.cta1': 'Nossos Serviços',
+                'hero.s2.cta2': 'Solicitar proposta',
+                'hero.s3.eyebrow': '30+ Centros Qualificados · 06+ Países',
+                'hero.s3.title': '06+ países.<br>30+ centros.<br><em>1 único padrão.</em>',
+                'hero.s3.sub': 'Uma rede de centros de investigação clínica pré-qualificados na África Subsaariana — prontos para recrutar.',
+                'hero.s3.cta1': 'Ver Nossa Rede',
+                'hero.s3.cta2': 'Cobertura geográfica',
+                'about.tag': 'Sobre Nós',
+                'about.title': 'Unir Padrões Globais e Excelência Africana',
+                'about.p1': 'A Acuvera Clinical dedica-se a fornecer serviços independentes de monitoramento e coordenação de ensaios clínicos em todo o continente africano. Combinamos experiência regulatória internacional com profundo conhecimento local.',
+                'about.p2': 'A nossa equipa de profissionais experientes colabora com empresas farmacêuticas, CROs, agências governamentais e instituições académicas para transformar a investigação clínica em África.',
+                'stats.countries': 'Países',
+                'stats.trials': 'Ensaios Geridos',
+                'stats.success': 'Taxa de Sucesso',
+                'services.tag': 'Nossa Especialidade',
+                'services.title': 'Soluções Completas de Investigação Clínica',
+                'services.subtitle': 'Serviços de ponta a ponta para garantir conformidade, qualidade e resultados comprovados',
+                'services.1.title': 'Monitoramento Clínico',
+                'services.1.desc': 'Serviços de monitoramento presencial e remoto que asseguram a conformidade com o protocolo, integridade dos dados e segurança dos participantes.',
+                'services.2.title': 'Coordenação de Ensaios',
+                'services.2.desc': 'Coordenação estratégica de ensaios multicêntricos em centros africanos, gerindo logística, prazos e comunicação entre parceiros.',
+                'services.3.title': 'Garantia de Qualidade',
+                'services.3.desc': 'Processos rigorosos de QA/QC, apoio a auditorias e conformidade regulatória segundo as normas ICH-GCP e legislação local.',
+                'services.4.title': 'Assuntos Regulatórios',
+                'services.4.desc': 'Navegação especializada nos quadros regulatórios africanos, submissões a comités de ética e processos de aprovação.',
+                'services.5.title': 'Gestão de Centros',
+                'services.5.desc': 'Seleção, qualificação e gestão de centros de ensaios clínicos com redes estabelecidas em mais de 06 países africanos.',
+                'services.6.title': 'Gestão de Dados',
+                'services.6.desc': 'Sistemas avançados de recolha, validação e gestão de dados garantindo dados clínicos precisos, atempados e conformes.',
+                'services.learn': 'Saber Mais',
+                'visits.tag': 'Nossas Visitas a Centros',
+                'visits.title': 'Nossos Centros de Investigação Parceiros',
+                'visits.subtitle': 'Instituições de saúde de referência em toda a África',
+                'visits.note': 'Mais centros estão em processo de qualificação. Contacte-nos para mais informações.',
+                'visits.badge.visited': 'Centro visitado',
+                'visits.badge.ongoing': 'Em andamento',
+                'visits.v1.title': 'Distrito de Saúde de New-Bell',
+                'visits.v1.loc': 'Douala, Camarões',
+                'visits.v1.country': 'Camarões',
+                'visits.v2.title': 'Distrito de Saúde de Deido',
+                'visits.v2.loc': 'Douala, Camarões',
+                'visits.v2.country': 'Camarões',
+                'visits.v3.title': 'BCRH Mother and Baby Hospital',
+                'visits.v3.loc': 'Quénia',
+                'visits.v3.country': 'Quénia',
+                'visits.v4.title': 'Butere County Hospital',
+                'visits.v4.loc': 'Butere, Quénia',
+                'visits.v4.country': 'Quénia',
+                'visits.v5.title': 'Monitoramento de Centro — Estudo de Nutrição Infantil (< 5 anos)',
+                'visits.v5.loc': 'Kaffrine, Senegal',
+                'visits.v5.country': 'Senegal',
+                'visits.v6.title': 'MEIRU - Malawi',
+                'visits.v6.loc': 'Malawi',
+                'visits.v6.country': 'Malawi',
+                'therapeutic.tag': 'Áreas Terapêuticas',
+                'therapeutic.title': 'Áreas de Excelência',
+                'therapeutic.subtitle': 'Atuamos numa ampla gama de patologias com uma abordagem personalizada',
+                'therapeutic.card1.title': 'Cardiologia',
+                'therapeutic.card1.desc': 'Ensaios clínicos em hipertensão, insuficiência cardíaca e doenças coronárias.',
+                'therapeutic.card2.title': 'Infeciologia',
+                'therapeutic.card2.desc': 'VIH/SIDA, tuberculose, malária, hepatites e doenças tropicais negligenciadas.',
+                'therapeutic.card3.title': 'Neurologia',
+                'therapeutic.card3.desc': 'Epilepsia, doenças neurodegenerativas e distúrbios do movimento.',
+                'therapeutic.card4.title': 'Pneumologia',
+                'therapeutic.card4.desc': 'Asma, DPOC, infeções respiratórias e tuberculose.',
+                'therapeutic.card5.title': 'Pediatria',
+                'therapeutic.card5.desc': 'Investigação clínica em saúde infantil, desnutrição e doenças infeciosas pediátricas.',
+                'therapeutic.card6.title': 'Saúde da Mulher',
+                'therapeutic.card6.desc': 'Gravidez, saúde materna e oncologia ginecológica.',
+                'africa.tag': 'Cobertura Geográfica',
+                'africa.title': 'Presença Pan-Africana',
+                'africa.subtitle': 'Implantação estratégica nas principais regiões de África',
+                'africa.1.title': 'África Ocidental',
+                'africa.1.desc': 'Senegal, Costa do Marfim, Gana, Nigéria',
+                'africa.2.title': 'África Oriental',
+                'africa.2.desc': 'Quénia, Uganda, Tanzânia, Etiópia',
+                'africa.3.title': 'África Austral',
+                'africa.3.desc': 'África do Sul, Malawi, Botsuana, Zâmbia',
+                'africa.4.title': 'África Central e do Norte',
+                'africa.4.desc': 'Camarões, Marrocos, Egito, Tunísia',
+                'quality.tag': 'Qualidade e Conformidade',
+                'quality.title': 'Nosso Compromisso de Qualidade',
+                'quality.subtitle': 'Padrões rigorosos para garantir a integridade e fiabilidade dos seus ensaios',
+                'quality.1.title': 'Certificações Internacionais',
+                'quality.1.desc': 'Seguimos rigorosamente as normas ICH-GCP, ISO 9001 e as Boas Práticas Clínicas.',
+                'quality.2.title': 'Gestão de Riscos',
+                'quality.2.desc': 'Uma abordagem proativa para identificar, avaliar e mitigar riscos ao longo de todo o ensaio.',
+                'quality.3.title': 'Auditorias Internas',
+                'quality.3.desc': 'Auditorias regulares para assegurar a conformidade e a melhoria contínua.',
+                'quality.4.title': 'Proteção de Dados',
+                'quality.4.desc': 'Conformidade com o RGPD e com as leis locais de proteção de dados pessoais.',
+                'policies.tag': 'Nossas Políticas',
+                'policies.title': 'Compromissos Éticos e Regulatórios',
+                'policies.subtitle': 'Princípios fundamentais que orientam as nossas ações diárias',
+                'policies.1.title': 'Anticorrupção',
+                'policies.1.desc': 'Política de tolerância zero à corrupção e conformidade com as leis anticorrupção internacionais.',
+                'policies.2.title': 'Combate ao Suborno',
+                'policies.2.desc': 'Procedimentos rigorosos para prevenir e detetar qualquer ato de suborno.',
+                'policies.3.title': 'Canal de Denúncia (Whistleblowing)',
+                'policies.3.desc': 'Mecanismo seguro para reportar qualquer comportamento contrário à ética.',
+                'policies.4.title': 'Código de Ética',
+                'policies.4.desc': 'Referencial dos valores e comportamentos esperados na Acuvera Clinical.',
+                'policies.5.title': 'Proteção (Safeguarding)',
+                'policies.5.desc': 'Proteção das populações vulneráveis e dos participantes em ensaios clínicos.',
+                'policies.6.title': 'Proteção de Dados',
+                'policies.6.desc': 'Compromisso com a confidencialidade e segurança dos dados pessoais.',
+                'policies.7.title': 'Plano de Redução de Carbono',
+                'policies.7.desc': 'A nossa estratégia para minimizar o impacto ambiental em todas as nossas atividades.',
+                'policies.badge': 'Documento disponível',
+                'policies.note': 'Estes documentos estão disponíveis mediante pedido. Contacte-nos para aceder.',
+                'careers.tag': 'Carreiras',
+                'careers.title': 'Junte-se à Nossa Equipa',
+                'careers.subtitle': 'Procuramos talentos apaixonados pela investigação clínica em África',
+                'careers.desc': 'A Acuvera Clinical oferece um ambiente dinâmico e multicultural onde a inovação e a excelência estão no centro dos nossos valores. Recrutamos regularmente profissionais de investigação clínica, gestores de dados, especialistas regulatórios e de garantia de qualidade.',
+                'careers.cta': 'Envie a sua candidatura para <a href="mailto:careers@acuveraclinical.com" style="color:var(--accent-ui);font-weight:600;text-decoration:underline;">careers@acuveraclinical.com</a> e junte-se a uma equipa que molda o futuro da saúde em África.',
+                'careers.button': 'Candidatar-se agora',
+                'contact.tag': 'Fale Connosco',
+                'contact.title': 'Vamos Discutir o Seu Próximo Ensaio Clínico',
+                'contact.desc': 'Pronto para elevar a sua investigação clínica em África? A nossa equipa está pronta para oferecer soluções à medida.',
+                'contact.address.label': 'Sede',
+                'contact.address.value': 'Yaoundé, Camarões | Operações Pan-Africanas',
+                'contact.email.label': 'Email',
+                'form.name': 'Nome Completo',
+                'form.email': 'Endereço de Email',
+                'form.company': 'Empresa/Organização',
+                'form.message': 'Mensagem',
+                'form.placeholder.name': 'Dr. João Silva',
+                'form.placeholder.email': 'nome@organizacao.com',
+                'form.placeholder.company': 'A sua organização',
+                'form.placeholder.message': 'Conte-nos mais sobre o seu projeto clínico...',
+                'form.submit': 'Enviar Mensagem',
+                'form.error.name': 'Por favor, introduza o seu nome completo.',
+                'form.error.email': 'Por favor, introduza um endereço de email válido.',
+                'form.error.company': 'Por favor, indique a sua organização.',
+                'form.error.message': 'A mensagem deve conter pelo menos 10 caracteres.',
+                'form.toast.error': 'Por favor, corrija os campos assinalados a vermelho.',
+                'form.toast.success': 'Mensagem enviada com sucesso!',
+                'footer.desc': 'Inovar a Investigação, Garantir Resultados. O seu parceiro de confiança para a excelência em ensaios clínicos em África.',
+                'footer.services': 'Serviços',
+                'footer.company': 'Empresa',
+                'footer.legal': 'Legal',
+                'footer.link1': 'Monitoramento Clínico',
+                'footer.link2': 'Coordenação de Ensaios',
+                'footer.link3': 'Garantia de Qualidade',
+                'footer.link4': 'Assuntos Regulatórios',
+                'footer.link5': 'Sobre Nós',
+                'footer.link6': 'Carreiras',
+                'footer.link7': 'Políticas',
+                'footer.link8': 'Contato',
+                'footer.link9': 'Política de Privacidade',
+                'footer.link10': 'Termos de Utilização',
+                'footer.link11': 'Política de Cookies',
+                'footer.rights': 'Todos os direitos reservados.',
+                'footer.credit': 'Site por',
+                'drawer.keypoints': 'Pontos-chave',
+                'drawer.discuss': 'Falar sobre este serviço'
             }
         };
 
@@ -4036,74 +4543,89 @@
         let currentTheme = 'light';
 
         // =========================================
-        // 2. LANGUE
+        // 2. LANGUE (FR / EN / PT + persistance)
         // =========================================
+        function applyTranslations(lang) {
+            const dict = translations[lang] || translations.fr;
+            document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+            if (dict['meta.title']) document.title = dict['meta.title'];
+            document.documentElement.lang = lang;
+        }
+
         function changeLang(lang) {
-            if (lang === currentLang) return;
+            if (!translations[lang] || lang === currentLang) return;
             currentLang = lang;
+            try { localStorage.setItem('acuvera_lang', lang); } catch (_) {}
+
             const switchEl = document.getElementById('langSwitch');
-            switchEl.style.transition = 'all 0.3s ease';
-            switchEl.style.transform = 'scale(0.9)';
-            switchEl.style.opacity = '0.5';
-            switchEl.style.boxShadow = '0 0 20px rgba(0,85,164,0.5)';
+            if (switchEl) {
+                switchEl.style.transform = 'scale(0.94)';
+                switchEl.style.opacity = '0.7';
+            }
 
             setTimeout(() => {
-                document.querySelectorAll('.lang-btn').forEach(btn => {
-                    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
-                });
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (translations[lang] && translations[lang][key]) {
-                        el.textContent = translations[lang][key];
-                    }
-                });
-                document.documentElement.lang = lang;
-                switchEl.style.transform = 'scale(1)';
-                switchEl.style.opacity = '1';
-                switchEl.style.boxShadow = 'none';
-            }, 300);
+                applyTranslations(lang);
+                if (switchEl) {
+                    switchEl.style.transform = 'scale(1)';
+                    switchEl.style.opacity = '1';
+                }
+            }, 150);
         }
 
         // =========================================
-        // 3. THÈME
+        // 3. THÈME (persistance + transition fluide)
         // =========================================
-        function toggleTheme() {
+        function applyTheme(theme) {
             const html = document.documentElement;
             const icon = document.getElementById('theme-icon');
-            const overlay = document.createElement('div');
-            overlay.style.cssText = `
-                position: fixed; inset: 0; background: var(--bg-primary);
-                z-index: 9998; clip-path: circle(0% at center);
-                transition: clip-path 0.8s cubic-bezier(0.4,0,0.2,1);
-                pointer-events: none;
-            `;
-            document.body.appendChild(overlay);
-            requestAnimationFrame(() => { overlay.style.clipPath = 'circle(100% at center)'; });
-            setTimeout(() => {
-                if (currentTheme === 'light') {
-                    html.setAttribute('data-theme', 'dark');
-                    icon.classList.replace('fa-moon', 'fa-sun');
-                    currentTheme = 'dark';
-                } else {
-                    html.setAttribute('data-theme', 'light');
-                    icon.classList.replace('fa-sun', 'fa-moon');
-                    currentTheme = 'light';
-                }
-                overlay.style.transition = 'opacity 0.4s ease';
-                overlay.style.opacity = '0';
-                setTimeout(() => overlay.remove(), 500);
-            }, 900);
+            html.setAttribute('data-theme', theme);
+            if (icon) {
+                icon.classList.remove('fa-moon', 'fa-sun');
+                icon.classList.add(theme === 'dark' ? 'fa-sun' : 'fa-moon');
+            }
+            currentTheme = theme;
         }
+
+        function toggleTheme() {
+            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme);
+            try { localStorage.setItem('acuvera_theme', nextTheme); } catch (_) {}
+        }
+
+        // Restaurer langue et thème sauvegardés
+        (function restorePreferences() {
+            try {
+                const savedTheme = localStorage.getItem('acuvera_theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+                const savedLang = localStorage.getItem('acuvera_lang');
+                if (savedLang && translations[savedLang]) {
+                    currentLang = savedLang;
+                    applyTranslations(savedLang);
+                }
+            } catch (_) {}
+        })();
 
         // =========================================
         // 4. HERO MULTI-SLIDES
         // =========================================
         let heroIndex = 0;
         const heroTotal = 3;
-        const HERO_DURATION = 7000; // ms par slide
-        let heroProgressInterval = null;
+        const HERO_DURATION = 7000;
         let heroAutoTimer = null;
-        let heroProgressStart = null;
 
         function moveHeroSlide(dir) {
             heroIndex = (heroIndex + dir + heroTotal) % heroTotal;
@@ -4123,7 +4645,6 @@
         function restartHeroProgress() {
             const bar = document.getElementById('heroProgressFill');
             if (!bar) return;
-            clearInterval(heroProgressInterval);
             clearTimeout(heroAutoTimer);
             bar.style.transition = 'none';
             bar.style.width = '0%';
@@ -4137,15 +4658,13 @@
             }, HERO_DURATION);
         }
 
-        // Init dot clicks
         document.querySelectorAll('.h-dot').forEach(dot => {
             dot.addEventListener('click', () => {
-                heroIndex = parseInt(dot.dataset.hslide);
+                heroIndex = parseInt(dot.dataset.hslide, 10);
                 showHeroSlide(heroIndex);
             });
         });
 
-        // Start on load
         window.addEventListener('load', () => restartHeroProgress());
 
         // =========================================
@@ -4159,19 +4678,22 @@
         }
         function updateSlider() {
             const wrapper = document.getElementById('sliderWrapper');
-            wrapper.style.transform = `translateX(-${slideIndex * 25}%)`;
+            if (wrapper) wrapper.style.transform = `translateX(-${slideIndex * 25}%)`;
             document.querySelectorAll('.dot').forEach((dot, i) => {
                 dot.classList.toggle('active', i === slideIndex);
             });
         }
         let autoSlide = setInterval(() => moveSlide(1), 5000);
-        document.querySelector('.slider-container').addEventListener('mouseenter', () => clearInterval(autoSlide));
-        document.querySelector('.slider-container').addEventListener('mouseleave', () => {
-            autoSlide = setInterval(() => moveSlide(1), 5000);
-        });
+        const sliderContainer = document.querySelector('.slider-container');
+        if (sliderContainer) {
+            sliderContainer.addEventListener('mouseenter', () => clearInterval(autoSlide));
+            sliderContainer.addEventListener('mouseleave', () => {
+                autoSlide = setInterval(() => moveSlide(1), 5000);
+            });
+        }
         document.querySelectorAll('.dot').forEach(dot => {
             dot.addEventListener('click', () => {
-                slideIndex = parseInt(dot.dataset.index);
+                slideIndex = parseInt(dot.dataset.index, 10);
                 updateSlider();
                 clearInterval(autoSlide);
                 autoSlide = setInterval(() => moveSlide(1), 5000);
@@ -4179,66 +4701,169 @@
         });
 
         // =========================================
-        // 5. DRAWER (remplace les modals)
+        // 5. SERVICE DRAWER (Multilingue FR / EN / PT)
         // =========================================
         const serviceData = {
             s1: {
                 icon: 'fa-clipboard-check',
-                title: 'Monitoring Clinique',
-                headline: 'Une surveillance rigoureuse pour des essais irréprochables.',
-                body: 'Nos Clinical Research Associates (CRA) assurent une surveillance rigoureuse sur site et à distance. Chaque visite est documentée selon des SOPs strictes alignées sur ICH-GCP E6(R3). Nous garantissons l\u2019intégrité des données, la sécurité des participants et la conformité au protocole à chaque étape.',
-                benefits: ['Vérification des données sources (SDV) 100%', 'Rapports de monitoring détaillés sous 48h', 'Monitoring hybride (site + distance)', 'Gestion proactive des déviations'],
-                kpis: [{ v: '98%', l: 'Protocol Compliance' }, { v: '48h', l: 'Rapport post-visite' }]
+                fr: {
+                    title: 'Monitoring Clinique',
+                    headline: 'Une surveillance rigoureuse pour des essais irréprochables.',
+                    body: "Nos Clinical Research Associates (CRA) assurent une surveillance rigoureuse sur site et à distance. Chaque visite est documentée selon des SOPs strictes alignées sur ICH-GCP E6(R3). Nous garantissons l'intégrité des données, la sécurité des participants et la conformité au protocole à chaque étape.",
+                    benefits: ['Vérification des données sources (SDV) 100%', 'Rapports de monitoring détaillés sous 48h', 'Monitoring hybride (site + distance)', 'Gestion proactive des déviations'],
+                    kpis: [{ v: '98%', l: 'Conformité protocole' }, { v: '48h', l: 'Rapport post-visite' }]
+                },
+                en: {
+                    title: 'Clinical Monitoring',
+                    headline: 'Rigorous oversight for inspection-ready clinical trials.',
+                    body: 'Our Clinical Research Associates (CRAs) deliver thorough on-site and remote monitoring. Every visit is documented under strict SOPs aligned with ICH-GCP E6(R3), safeguarding data integrity, participant safety, and protocol compliance at every milestone.',
+                    benefits: ['100% Source Data Verification (SDV)', 'Detailed monitoring reports within 48h', 'Hybrid monitoring (on-site + remote)', 'Proactive deviation management'],
+                    kpis: [{ v: '98%', l: 'Protocol Compliance' }, { v: '48h', l: 'Post-visit Report' }]
+                },
+                pt: {
+                    title: 'Monitoramento Clínico',
+                    headline: 'Supervisão rigorosa para ensaios clínicos irrepreensíveis.',
+                    body: 'Os nossos Clinical Research Associates (CRA) asseguram um monitoramento rigoroso presencial e remoto. Cada visita é documentada segundo SOPs estritas alinhadas com ICH-GCP E6(R3), garantindo a integridade dos dados, segurança dos participantes e conformidade com o protocolo.',
+                    benefits: ['Verificação de dados fonte (SDV) 100%', 'Relatórios de monitoramento em 48h', 'Monitoramento híbrido (presencial + remoto)', 'Gestão proativa de desvios'],
+                    kpis: [{ v: '98%', l: 'Conformidade protocolo' }, { v: '48h', l: 'Relatório pós-visita' }]
+                }
             },
             s2: {
                 icon: 'fa-project-diagram',
-                title: "Coordination d'Essais",
-                headline: 'De la faisabilité au rapport final, sans rupture.',
-                body: "Nous gérons la complexité logistique des essais multicentriques africains. Gestion des fournisseurs, coordination des investigateurs, suivi des recrutements et respect des échéances — tout est orchestré par notre équipe de chefs de projet expérimentés.",
-                benefits: ['Plans de gestion de projet sur mesure', 'Gestion des contrats et budgets', 'Communication sponsor-site fluide', 'Tableaux de bord en temps réel'],
-                kpis: [{ v: '06+', l: 'Pays coordinés' }, { v: '-30%', l: 'Réduction des délais' }]
+                fr: {
+                    title: "Coordination d'Essais",
+                    headline: 'De la faisabilité au rapport final, sans rupture.',
+                    body: "Nous gérons la complexité logistique des essais multicentriques africains. Gestion des fournisseurs, coordination des investigateurs, suivi des recrutements et respect des échéances — tout est orchestré par notre équipe de chefs de projet expérimentés.",
+                    benefits: ['Plans de gestion de projet sur mesure', 'Gestion des contrats et budgets', 'Communication sponsor-site fluide', 'Tableaux de bord en temps réel'],
+                    kpis: [{ v: '06+', l: 'Pays coordonnés' }, { v: '-30%', l: 'Réduction des délais' }]
+                },
+                en: {
+                    title: 'Trial Coordination',
+                    headline: 'From feasibility to final report, seamlessly executed.',
+                    body: 'We manage the operational complexity of multi-center African clinical trials. Vendor oversight, investigator coordination, recruitment tracking, and milestone delivery are orchestrated by our experienced project managers.',
+                    benefits: ['Tailored project management plans', 'Contract and budget administration', 'Seamless sponsor-site communication', 'Real-time operational dashboards'],
+                    kpis: [{ v: '06+', l: 'Countries Coordinated' }, { v: '-30%', l: 'Timeline Reduction' }]
+                },
+                pt: {
+                    title: 'Coordenação de Ensaios',
+                    headline: 'Da viabilidade ao relatório final, sem interrupções.',
+                    body: 'Gerimos a complexidade logística dos ensaios multicêntricos em África. Gestão de fornecedores, coordenação de investigadores, acompanhamento do recrutamento e cumprimento de prazos — tudo orquestrado pela nossa equipa experiente.',
+                    benefits: ['Planos de gestão de projeto à medida', 'Gestão de contratos e orçamentos', 'Comunicação fluida patrocinador-centro', 'Painéis de controlo em tempo real'],
+                    kpis: [{ v: '06+', l: 'Países coordenados' }, { v: '-30%', l: 'Redução de prazos' }]
+                }
             },
             s3: {
                 icon: 'fa-shield-alt',
-                title: 'Assurance Qualité',
-                headline: 'Zéro non-conformité. Zéro compromis.',
-                body: 'Notre équipe AQ indépendante réalise des audits approfondis de vos sites, processus et TMF. Nous préparons vos équipes aux inspections des autorités réglementaires (FDA, EMA, ANRP) et mettons en place des systèmes CAPA robustes.',
-                benefits: ['Audits de sites investigateurs', 'Préparation aux inspections FDA/EMA', 'Développement et revue des SOPs', 'Gestion des CAPA'],
-                kpis: [{ v: '0', l: 'Non-conformités majeures' }, { v: 'ICH-GCP', l: 'E6(R3) Ready' }]
+                fr: {
+                    title: 'Assurance Qualité',
+                    headline: 'Zéro non-conformité. Zéro compromis.',
+                    body: 'Notre équipe AQ indépendante réalise des audits approfondis de vos sites, processus et TMF. Nous préparons vos équipes aux inspections des autorités réglementaires (FDA, EMA, ANRP) et mettons en place des systèmes CAPA robustes.',
+                    benefits: ['Audits de sites investigateurs', 'Préparation aux inspections FDA/EMA', 'Développement et revue des SOPs', 'Gestion des CAPA'],
+                    kpis: [{ v: '0', l: 'Non-conformités majeures' }, { v: 'ICH-GCP', l: 'E6(R3) Ready' }]
+                },
+                en: {
+                    title: 'Quality Assurance',
+                    headline: 'Zero major non-compliance. Zero compromise.',
+                    body: 'Our independent QA team conducts thorough audits of sites, processes, and TMF documentation. We prepare your teams for regulatory inspections (FDA, EMA, local agencies) and implement robust CAPA frameworks.',
+                    benefits: ['Investigator site audits', 'FDA/EMA inspection readiness', 'SOP development and review', 'CAPA management'],
+                    kpis: [{ v: '0', l: 'Major Findings' }, { v: 'ICH-GCP', l: 'E6(R3) Ready' }]
+                },
+                pt: {
+                    title: 'Garantia de Qualidade',
+                    headline: 'Zero não-conformidades. Zero concessões.',
+                    body: 'A nossa equipa independente de Garantia de Qualidade realiza auditorias aprofundadas a centros, processos e TMF. Preparamos as suas equipas para inspeções regulatórias (FDA, EMA, autoridades locais) com sistemas CAPA robustos.',
+                    benefits: ['Auditorias a centros investigadores', 'Preparação para inspeções FDA/EMA', 'Desenvolvimento e revisão de SOPs', 'Gestão de CAPA'],
+                    kpis: [{ v: '0', l: 'Não-conformidades graves' }, { v: 'ICH-GCP', l: 'Pronto E6(R3)' }]
+                }
             },
             s4: {
                 icon: 'fa-file-medical-alt',
-                title: 'Affaires Réglementaires',
-                headline: 'Navigation experte dans chaque paysage réglementaire africain.',
-                body: 'Chaque pays africain possède ses spécificités réglementaires. Nous maisons une expertise locale dans 12+ pays pour accélérer vos soumissions aux comités d\'\u00e9thique et autorités de santé, tout en garantissant la conformité internationale.',
-                benefits: ['Stratégie réglementaire multi-pays', 'Soumissions aux comités d\'\u00e9thique', 'Suivi des approbations', 'Gestion des amendements'],
-                kpis: [{ v: '12+', l: 'Pays couverts' }, { v: '3 sem.', l: 'Délai moyen soumission' }]
+                fr: {
+                    title: 'Affaires Réglementaires',
+                    headline: 'Navigation experte dans chaque paysage réglementaire africain.',
+                    body: "Chaque pays africain possède ses spécificités réglementaires. Nous disposons d'une expertise locale dans 06+ pays pour accélérer vos soumissions aux comités d'éthique et autorités de santé, tout en garantissant la conformité internationale.",
+                    benefits: ['Stratégie réglementaire multi-pays', "Soumissions aux comités d'éthique", 'Suivi des approbations', 'Gestion des amendements'],
+                    kpis: [{ v: '06+', l: 'Pays couverts' }, { v: '3 sem.', l: 'Délai moyen soumission' }]
+                },
+                en: {
+                    title: 'Regulatory Affairs',
+                    headline: 'Expert navigation of every African regulatory landscape.',
+                    body: 'Every African country has distinct regulatory requirements. We leverage deep local expertise across 06+ countries to accelerate ethics committee and health authority submissions while ensuring full international compliance.',
+                    benefits: ['Multi-country regulatory strategy', 'Ethics committee submissions', 'Approval tracking and follow-up', 'Protocol amendment management'],
+                    kpis: [{ v: '06+', l: 'Countries Covered' }, { v: '3 wks', l: 'Avg. Submission Prep' }]
+                },
+                pt: {
+                    title: 'Assuntos Regulatórios',
+                    headline: 'Navegação especializada em cada contexto regulatório africano.',
+                    body: 'Cada país africano possui especificidades regulatórias próprias. Dispomos de experiência local em mais de 06 países para acelerar submissões a comités de ética e autoridades de saúde com total conformidade internacional.',
+                    benefits: ['Estratégia regulatória multipaís', 'Submissões a comités de ética', 'Acompanhamento de aprovações', 'Gestão de emendas ao protocolo'],
+                    kpis: [{ v: '06+', l: 'Países cobertos' }, { v: '3 sem.', l: 'Prazo médio submissão' }]
+                }
             },
             s5: {
                 icon: 'fa-users',
-                title: 'Gestion de Sites',
-                headline: 'Un réseau de sites pré-qualifiés, prêts à recruter.',
-                body: 'Nous sélectionnons et qualifions les meilleurs centres investigateurs africains selon des critères stricts. Notre réseau couvre 50+ sites dans 06 pays, avec un suivi continu des performances de recrutement et de la qualité des données.',
-                benefits: ['\u00c9tudes de faisabilité approfondies', 'Formation du personnel des sites', 'Stratégies de recrutement patients', 'Suivi des performances'],
-                kpis: [{ v: '30+', l: 'Sites qualifiés' }, { v: '06', l: 'Pays' }]
+                fr: {
+                    title: 'Gestion de Sites',
+                    headline: 'Un réseau de sites pré-qualifiés, prêts à recruter.',
+                    body: 'Nous sélectionnons et qualifions les meilleurs centres investigateurs africains selon des critères stricts. Notre réseau couvre 30+ sites dans 06+ pays, avec un suivi continu des performances de recrutement et de la qualité des données.',
+                    benefits: ['Études de faisabilité approfondies', 'Formation du personnel des sites', 'Stratégies de recrutement patients', 'Suivi des performances'],
+                    kpis: [{ v: '30+', l: 'Sites qualifiés' }, { v: '06+', l: 'Pays' }]
+                },
+                en: {
+                    title: 'Site Management',
+                    headline: 'A pre-qualified site network, ready to recruit.',
+                    body: 'We identify and qualify top African investigator sites under rigorous criteria. Our network spans 30+ sites across 06+ countries with continuous tracking of recruitment velocity and data quality.',
+                    benefits: ['In-depth feasibility assessments', 'Site staff GCP training', 'Patient recruitment strategies', 'Ongoing performance tracking'],
+                    kpis: [{ v: '30+', l: 'Qualified Sites' }, { v: '06+', l: 'Countries' }]
+                },
+                pt: {
+                    title: 'Gestão de Centros',
+                    headline: 'Uma rede de centros pré-qualificados, prontos para recrutar.',
+                    body: 'Selecionamos e qualificamos os melhores centros investigadores africanos segundo critérios rigorosos. A nossa rede abrange 30+ centros em mais de 06 países, com monitorização contínua do recrutamento e qualidade dos dados.',
+                    benefits: ['Estudos de viabilidade detalhados', 'Formação da equipa dos centros', 'Estratégias de recrutamento', 'Acompanhamento de desempenho'],
+                    kpis: [{ v: '30+', l: 'Centros qualificados' }, { v: '06+', l: 'Países' }]
+                }
             },
             s6: {
                 icon: 'fa-chart-line',
-                title: 'Gestion des Données',
-                headline: "Des données propres, fiables, analysables.",
-                body: "Nous concevons et opérons des systèmes de gestion de données performants (EDC, paper-based). Notre équipe data-management assure la validation, le nettoyage et la préparation des bases pour l'analyse statistique — avec 99.9% de précision.",
-                benefits: ['Conception eCRF et plan de validation', 'Gestion des queries en temps réel', 'Codage médical (MedDRA, WHO-DD)', 'Gel et transfert de la base'],
-                kpis: [{ v: '99.9%', l: 'Data Accuracy' }, { v: 'EDC', l: 'Real-time' }]
+                fr: {
+                    title: 'Gestion des Données',
+                    headline: 'Des données propres, fiables, analysables.',
+                    body: "Nous concevons et opérons des systèmes de gestion de données performants (EDC et papier). Notre équipe data-management assure la validation, le nettoyage et la préparation des bases pour l'analyse statistique — avec 99,9 % de précision.",
+                    benefits: ['Conception eCRF et plan de validation', 'Gestion des queries en temps réel', 'Codage médical (MedDRA, WHO-DD)', 'Gel et transfert de la base'],
+                    kpis: [{ v: '99.9%', l: 'Précision données' }, { v: 'EDC', l: 'Temps réel' }]
+                },
+                en: {
+                    title: 'Data Management',
+                    headline: 'Clean, reliable, analysis-ready clinical data.',
+                    body: 'We design and operate high-performance data capture systems (EDC and paper-based). Our data management team delivers validation, cleaning, and database preparation for statistical analysis with 99.9% accuracy.',
+                    benefits: ['eCRF design & validation plan', 'Real-time query management', 'Medical coding (MedDRA, WHO-DD)', 'Database lock and transfer'],
+                    kpis: [{ v: '99.9%', l: 'Data Accuracy' }, { v: 'EDC', l: 'Real-time' }]
+                },
+                pt: {
+                    title: 'Gestão de Dados',
+                    headline: 'Dados limpos, fiáveis e prontos para análise.',
+                    body: 'Concebemos e operamos sistemas eficientes de recolha de dados (EDC e suporte físico). A nossa equipa assegura a validação, limpeza e preparação das bases de dados para análise estatística com 99,9% de precisão.',
+                    benefits: ['Desenho de eCRF e plano de validação', 'Gestão de queries em tempo real', 'Codificação médica (MedDRA, WHO-DD)', 'Bloqueio e transferência da base'],
+                    kpis: [{ v: '99.9%', l: 'Precisão de dados' }, { v: 'EDC', l: 'Tempo real' }]
+                }
             }
         };
 
         function openDrawer(serviceId) {
-            const data = serviceData[serviceId];
-            if (!data) return;
+            const service = serviceData[serviceId];
+            if (!service) return;
+            const data = service[currentLang] || service.fr;
+            const dict = translations[currentLang] || translations.fr;
+            const waText = currentLang === 'pt'
+                ? `Olá, gostaria de saber mais sobre o serviço ${data.title}.`
+                : currentLang === 'en'
+                    ? `Hello, I would like to discuss the ${data.title} service.`
+                    : `Bonjour, je souhaite discuter du service ${data.title}.`;
             const content = document.getElementById('drawerContent');
             content.innerHTML = `
                 <div class="drawer-header">
-                    <div class="drawer-icon"><i class="fas ${data.icon}"></i></div>
+                    <div class="drawer-icon"><i class="fas ${service.icon}"></i></div>
                     <div class="drawer-title">${data.title}</div>
                     <div class="drawer-headline">${data.headline}</div>
                 </div>
@@ -4246,14 +4871,14 @@
                     <p>${data.body}</p>
                 </div>
                 <div class="drawer-benefits">
-                    <h4>Points clés</h4>
+                    <h4>${dict['drawer.keypoints']}</h4>
                     ${data.benefits.map(b => `<div class="drawer-benefit-item"><i class="fas fa-check-circle"></i>${b}</div>`).join('')}
                 </div>
                 <div class="drawer-kpis">
                     ${data.kpis.map(k => `<div class="drawer-kpi"><span class="drawer-kpi-value">${k.v}</span><div class="drawer-kpi-label">${k.l}</div></div>`).join('')}
                 </div>
-                <a href="https://wa.me/237655519536?text=Bonjour%2C%20je%20souhaite%20discuter%20du%20service%20${encodeURIComponent(data.title)}." target="_blank" class="btn btn-primary drawer-cta">
-                    <i class="fab fa-whatsapp"></i> Discuter de ce service
+                <a href="https://wa.me/237655519536?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-solid drawer-cta">
+                    <i class="fab fa-whatsapp"></i> ${dict['drawer.discuss']}
                 </a>`;
             document.getElementById('serviceDrawer').classList.add('open');
             document.getElementById('drawerBackdrop').classList.add('active');
@@ -4266,81 +4891,145 @@
             document.body.style.overflow = '';
         }
 
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { closeDrawer(); closeLegalDrawer(); }
-        });
-
         // =========================================
-        // 5b. LEGAL DRAWER
+        // 5b. LEGAL DRAWER (Multilingue FR / EN / PT)
         // =========================================
         const legalContent = {
             privacy: {
-                title: 'Politique de Confidentialité',
-                date: 'Dernière mise à jour : 1er janvier 2026',
-                html: `
-                    <h3>1. Responsable du Traitement</h3>
-                    <p>Acuvera Clinical, startup enregistrée au Sénégal, est responsable du traitement de vos données personnelles. Contact : <strong>privacy@acuveraclinical.com</strong></p>
-                    <h3>2. Données collectées</h3>
-                    <ul>
-                        <li>Données d'identification (nom, prénom, email, organisation)</li>
-                        <li>Données de navigation (cookies analytiques, adresse IP anonymisée)</li>
-                        <li>Données de communication (messages envoyés via le formulaire de contact)</li>
-                    </ul>
-                    <h3>3. Finalités du traitement</h3>
-                    <ul>
-                        <li>Répondre à vos demandes de renseignements</li>
-                        <li>Améliorer l'expérience utilisateur sur notre site</li>
-                        <li>Respecter nos obligations légales et réglementaires</li>
-                    </ul>
-                    <h3>4. Base légale</h3>
-                    <p>Le traitement est fondé sur votre consentement et/ou notre intérêt légitime à communiquer avec nos partenaires professionnels.</p>
-                    <h3>5. Conservation des données</h3>
-                    <p>Vos données sont conservées pendant une durée maximale de 3 ans à compter de votre dernière interaction avec nous.</p>
-                    <h3>6. Vos droits</h3>
-                    <p>Conformément au RGPD et aux lois locales applicables, vous disposez d'un droit d'accès, de rectification, d'effacement, de portabilité et d'opposition. Exercez ces droits à : <strong>privacy@acuveraclinical.com</strong></p>
-                    <h3>7. Sécurité</h3>
-                    <p>Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte ou divulgation.</p>`
+                fr: {
+                    title: 'Politique de Confidentialité',
+                    date: 'Dernière mise à jour : 1er janvier 2026',
+                    html: `
+                        <h3>1. Responsable du Traitement</h3>
+                        <p>Acuvera Clinical, basée à Yaoundé (Cameroun), est responsable du traitement de vos données personnelles. Contact : <strong>privacy@acuveraclinical.com</strong></p>
+                        <h3>2. Données collectées</h3>
+                        <ul>
+                            <li>Données d'identification (nom, prénom, email, organisation)</li>
+                            <li>Données de navigation (préférences fonctionnelles de langue et de thème)</li>
+                            <li>Données de communication (messages envoyés via le formulaire de contact)</li>
+                        </ul>
+                        <h3>3. Finalités & Base légale</h3>
+                        <p>Vos données sont traitées sur la base de votre consentement et de notre intérêt légitime afin de répondre à vos demandes et d'améliorer nos services.</p>
+                        <h3>4. Conservation & Vos droits</h3>
+                        <p>Vos données sont conservées au maximum 3 ans après votre dernière interaction. Conformément au RGPD et aux lois locales, vous disposez des droits d'accès, rectification, effacement et opposition via <strong>privacy@acuveraclinical.com</strong>.</p>`
+                },
+                en: {
+                    title: 'Privacy Policy',
+                    date: 'Last updated: January 1, 2026',
+                    html: `
+                        <h3>1. Data Controller</h3>
+                        <p>Acuvera Clinical, headquartered in Yaoundé (Cameroon), is responsible for processing your personal data. Contact: <strong>privacy@acuveraclinical.com</strong></p>
+                        <h3>2. Data Collected</h3>
+                        <ul>
+                            <li>Identification data (name, email address, organization)</li>
+                            <li>Functional preferences (language and theme selection)</li>
+                            <li>Communication data (messages submitted via our contact form)</li>
+                        </ul>
+                        <h3>3. Purpose & Legal Basis</h3>
+                        <p>Your data is processed based on your consent and our legitimate interest to respond to your inquiries and improve our services.</p>
+                        <h3>4. Retention & Your Rights</h3>
+                        <p>Data is retained for a maximum of 3 years from your last interaction. Under GDPR and applicable local laws, you have the right to access, rectify, erase, or object by emailing <strong>privacy@acuveraclinical.com</strong>.</p>`
+                },
+                pt: {
+                    title: 'Política de Privacidade',
+                    date: 'Última atualização: 1 de janeiro de 2026',
+                    html: `
+                        <h3>1. Responsável pelo Tratamento</h3>
+                        <p>A Acuvera Clinical, sediada em Yaoundé (Camarões), é responsável pelo tratamento dos seus dados pessoais. Contacto: <strong>privacy@acuveraclinical.com</strong></p>
+                        <h3>2. Dados Recolhidos</h3>
+                        <ul>
+                            <li>Dados de identificação (nome, email, organização)</li>
+                            <li>Preferências funcionais (idioma e tema selecionados)</li>
+                            <li>Dados de comunicação (mensagens enviadas através do formulário de contacto)</li>
+                        </ul>
+                        <h3>3. Finalidades e Base Legal</h3>
+                        <p>Os seus dados são tratados com base no seu consentimento e no nosso interesse legítimo para responder aos seus pedidos e melhorar os nossos serviços.</p>
+                        <h3>4. Conservação e Direitos</h3>
+                        <p>Os dados são conservados por um período máximo de 3 anos após a última interação. Ao abrigo do RGPD e das leis locais, tem direito de acesso, retificação, apagamento e oposição através de <strong>privacy@acuveraclinical.com</strong>.</p>`
+                }
             },
             terms: {
-                title: "Conditions Générales d'Utilisation",
-                date: 'En vigueur depuis le 1er janvier 2026',
-                html: `
-                    <h3>1. Objet</h3>
-                    <p>Les présentes conditions générales régissent l'utilisation du site web d'Acuvera Clinical. En accédant à ce site, vous acceptez ces conditions dans leur intégralité.</p>
-                    <h3>2. Propriété intellectuelle</h3>
-                    <p>L'ensemble des contenus présents sur ce site (textes, images, vidéos, logo) sont protégés par le droit d'auteur et appartiennent exclusivement à Acuvera Clinical. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.</p>
-                    <h3>3. Limitation de responsabilité</h3>
-                    <p>Acuvera Clinical s'efforce de maintenir les informations à jour et exactes. Toutefois, la société ne saurait être tenue responsable d'éventuelles erreurs, omissions ou résultats obtenus suite à une mauvaise utilisation des informations.</p>
-                    <h3>4. Liens externes</h3>
-                    <p>Ce site peut contenir des liens vers des sites tiers. Acuvera Clinical n'est pas responsable du contenu de ces sites externes.</p>
-                    <h3>5. Droit applicable</h3>
-                    <p>Les présentes conditions sont soumises au droit camerounais. Tout litige sera soumis à la compétence des juridictions de Yaoundé, Cameroun.</p>
-                    <h3>6. Modifications</h3>
-                    <p>Acuvera Clinical se réserve le droit de modifier ces conditions à tout moment. La date de dernière mise à jour sera indiquée en haut du document.</p>`
+                fr: {
+                    title: "Conditions Générales d'Utilisation",
+                    date: 'En vigueur depuis le 1er janvier 2026',
+                    html: `
+                        <h3>1. Objet</h3>
+                        <p>Les présentes conditions générales régissent l'utilisation du site web d'Acuvera Clinical. En accédant à ce site, vous acceptez ces conditions dans leur intégralité.</p>
+                        <h3>2. Propriété intellectuelle</h3>
+                        <p>L'ensemble des contenus présents sur ce site (textes, images, vidéos, logo) appartiennent exclusivement à Acuvera Clinical. Toute reproduction sans autorisation écrite est interdite.</p>
+                        <h3>3. Limitation de responsabilité</h3>
+                        <p>Acuvera Clinical veille à l'exactitude des informations publiées mais ne saurait être tenue responsable d'une mauvaise utilisation de ces informations.</p>
+                        <h3>4. Droit applicable</h3>
+                        <p>Les présentes conditions sont soumises au droit camerounais. Tout litige relève des juridictions compétentes de Yaoundé, Cameroun.</p>`
+                },
+                en: {
+                    title: 'Terms of Service',
+                    date: 'Effective January 1, 2026',
+                    html: `
+                        <h3>1. Scope</h3>
+                        <p>These Terms of Service govern your use of the Acuvera Clinical website. By accessing this site, you agree to these terms in full.</p>
+                        <h3>2. Intellectual Property</h3>
+                        <p>All content on this site (texts, images, videos, logos) is the exclusive property of Acuvera Clinical. Any unauthorized reproduction is prohibited.</p>
+                        <h3>3. Limitation of Liability</h3>
+                        <p>Acuvera Clinical strives to keep information accurate and up to date, but accepts no liability for misuse of published information.</p>
+                        <h3>4. Governing Law</h3>
+                        <p>These terms are governed by the laws of Cameroon. Any dispute falls under the jurisdiction of the courts of Yaoundé, Cameroon.</p>`
+                },
+                pt: {
+                    title: 'Termos de Utilização',
+                    date: 'Em vigor desde 1 de janeiro de 2026',
+                    html: `
+                        <h3>1. Objeto</h3>
+                        <p>Os presentes termos regem a utilização do website da Acuvera Clinical. Ao aceder a este site, aceita integralmente estas condições.</p>
+                        <h3>2. Propriedade Intelectual</h3>
+                        <p>Todos os conteúdos presentes neste site (textos, imagens, vídeos, logótipo) pertencem exclusivamente à Acuvera Clinical. É proibida qualquer reprodução sem autorização prévia.</p>
+                        <h3>3. Limitação de Responsabilidade</h3>
+                        <p>A Acuvera Clinical procura manter as informações atualizadas e exatas, não se responsabilizando por utilizações indevidas das mesmas.</p>
+                        <h3>4. Lei Aplicável</h3>
+                        <p>Os presentes termos regem-se pela lei dos Camarões, sendo competentes os tribunais de Yaoundé.</p>`
+                }
             },
             cookies: {
-                title: 'Politique des Cookies',
-                date: 'Dernière mise à jour : 1er janvier 2026',
-                html: `
-                    <h3>Qu'est-ce qu'un cookie ?</h3>
-                    <p>Un cookie est un petit fichier texte déposé sur votre appareil lors de la visite d'un site web. Il permet de mémoriser vos préférences et d'améliorer votre expérience de navigation.</p>
-                    <h3>Cookies utilisés sur ce site</h3>
-                    <ul>
-                        <li><strong>Cookies fonctionnels :</strong> mémorisent votre préférence de langue et de thème (clair/sombre). Durée : session + 30 jours.</li>
-                        <li><strong>Cookies analytiques :</strong> mesurent l'audience du site de façon anonymisée (nombre de visiteurs, pages vues). Durée : 13 mois.</li>
-                    </ul>
-                    <h3>Aucun cookie publicitaire</h3>
-                    <p>Acuvera Clinical n'utilise aucun cookie à des fins publicitaires ou de suivi comportemental inter-sites.</p>
-                    <h3>Gestion de vos préférences</h3>
-                    <p>Vous pouvez à tout moment désactiver les cookies via les paramètres de votre navigateur. Notez que la désactivation des cookies fonctionnels peut altérer votre expérience sur le site.</p>
-                    <h3>Contact</h3>
-                    <p>Pour toute question relative aux cookies : <strong>privacy@acuveraclinical.com</strong></p>`
+                fr: {
+                    title: 'Politique des Cookies',
+                    date: 'Dernière mise à jour : 1er janvier 2026',
+                    html: `
+                        <h3>Stockage local & cookies fonctionnels</h3>
+                        <p>Ce site utilise uniquement le stockage local du navigateur (<code>localStorage</code>) pour mémoriser votre choix de langue (FR/EN/PT) et de thème (clair/sombre).</p>
+                        <h3>Aucun cookie publicitaire</h3>
+                        <p>Acuvera Clinical n'utilise aucun cookie publicitaire ou de suivi comportemental inter-sites.</p>
+                        <h3>Contact</h3>
+                        <p>Pour toute question : <strong>privacy@acuveraclinical.com</strong></p>`
+                },
+                en: {
+                    title: 'Cookie Policy',
+                    date: 'Last updated: January 1, 2026',
+                    html: `
+                        <h3>Local Storage & Functional Cookies</h3>
+                        <p>This website only uses browser local storage (<code>localStorage</code>) to remember your preferred language (FR/EN/PT) and display theme (light/dark).</p>
+                        <h3>No Advertising Cookies</h3>
+                        <p>Acuvera Clinical does not use any advertising or cross-site behavioral tracking cookies.</p>
+                        <h3>Contact</h3>
+                        <p>For any inquiries: <strong>privacy@acuveraclinical.com</strong></p>`
+                },
+                pt: {
+                    title: 'Política de Cookies',
+                    date: 'Última atualização: 1 de janeiro de 2026',
+                    html: `
+                        <h3>Armazenamento Local e Cookies Funcionais</h3>
+                        <p>Este site utiliza apenas armazenamento local do navegador (<code>localStorage</code>) para memorizar a sua preferência de idioma (FR/EN/PT) e tema (claro/escuro).</p>
+                        <h3>Sem Cookies Publicitários</h3>
+                        <p>A Acuvera Clinical não utiliza cookies publicitários nem de rastreamento comportamental.</p>
+                        <h3>Contacto</h3>
+                        <p>Para qualquer questão: <strong>privacy@acuveraclinical.com</strong></p>`
+                }
             }
         };
 
         function openLegalDrawer(type) {
-            const data = legalContent[type];
-            if (!data) return;
+            const entry = legalContent[type];
+            if (!entry) return;
+            const data = entry[currentLang] || entry.fr;
             document.getElementById('legalDrawerContent').innerHTML = `
                 <h2>${data.title}</h2>
                 <p class="legal-date">${data.date}</p>
@@ -4355,7 +5044,6 @@
             document.getElementById('legalBackdrop').classList.remove('active');
             document.body.style.overflow = '';
         }
-
 
         // =========================================
         // 6. COMPTEURS easeOutExpo
@@ -4375,20 +5063,20 @@
         function animateCounters() {
             if (counted) return;
             counters.forEach(counter => {
-                const target = parseInt(counter.dataset.count);
+                const target = parseInt(counter.dataset.count, 10);
                 const suffix = counter.dataset.suffix || (target === 98 ? '%' : '+');
-                animateCounter(counter, target, suffix, 2200);
+                animateCounter(counter, target, suffix, 2000);
             });
             counted = true;
         }
 
         // =========================================
-        // 7. REVEAL avancé (stagger + multi-classes) + COMPTEURS
+        // 7. REVEAL & COMPTEURS
         // =========================================
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const delay = parseInt(entry.target.dataset.delay || 0);
+                    const delay = parseInt(entry.target.dataset.delay || 0, 10);
                     setTimeout(() => entry.target.classList.add('active'), delay);
                     revealObserver.unobserve(entry.target);
                 }
@@ -4399,30 +5087,28 @@
             document.querySelectorAll('.' + cls).forEach(el => revealObserver.observe(el));
         });
 
-        // Stagger sur les grilles
-        document.querySelectorAll('.services-grid .service-card, .visits-grid .visit-card').forEach((el, i) => {
+        document.querySelectorAll('.services-grid .service-card, .visits-carousel-track .visit-card').forEach((el, i) => {
             el.dataset.delay = i * 80;
         });
 
-        // Compteurs déclenchés quand visible
         const counterObserver = new IntersectionObserver((entries) => {
             if (entries[0].isIntersecting) { animateCounters(); counterObserver.disconnect(); }
         }, { threshold: 0.3 });
         const aboutSection = document.querySelector('.about');
         if (aboutSection) counterObserver.observe(aboutSection);
 
-        // Parallax Hero
         window.addEventListener('scroll', () => {
             const overlay = document.querySelector('.hero-overlay');
-            if (overlay && window.scrollY < window.innerHeight)
-                overlay.style.transform = `translateY(${window.scrollY * 0.25}px)`;
+            if (overlay && window.scrollY < window.innerHeight) {
+                overlay.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+            }
         }, { passive: true });
 
         window.addEventListener('load', () => setTimeout(() => {
             document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
                 const r = el.getBoundingClientRect();
                 if (r.top < window.innerHeight - 50) {
-                    const d = parseInt(el.dataset.delay || 0);
+                    const d = parseInt(el.dataset.delay || 0, 10);
                     setTimeout(() => el.classList.add('active'), d);
                 }
             });
@@ -4445,12 +5131,12 @@
         // =========================================
         // 9. BOUTONS PREMIUM (magnetic + ripple)
         // =========================================
-        document.querySelectorAll('.btn-primary, .btn-whatsapp').forEach(btn => {
+        document.querySelectorAll('.btn-primary, .btn-solid, .btn-whatsapp').forEach(btn => {
             btn.addEventListener('mousemove', e => {
                 const r = btn.getBoundingClientRect();
-                const x = (e.clientX - r.left - r.width / 2) * 0.12;
-                const y = (e.clientY - r.top - r.height / 2) * 0.12;
-                btn.style.transform = `translate(${x}px,${y}px) scale(1.04)`;
+                const x = (e.clientX - r.left - r.width / 2) * 0.1;
+                const y = (e.clientY - r.top - r.height / 2) * 0.1;
+                btn.style.transform = `translate(${x}px,${y}px) scale(1.03)`;
             });
             btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
             btn.addEventListener('click', e => {
@@ -4463,29 +5149,144 @@
             });
         });
 
-        // Ancien scroll handler (garde la navbar)
-        function handleReveal() { } // no-op, replaced by IntersectionObserver
+        // =========================================
+        // 10. VISITS DATA & MODAL (Multilingue FR / EN / PT)
+        // =========================================
+        const visitsData = {
+            v1: {
+                image: 'assets/images/img6.jpeg',
+                mapQuery: 'Douala, Cameroun',
+                fr: {
+                    title: 'District de Santé de New-Bell',
+                    location: 'Douala, Cameroun',
+                    desc: 'Un centre de santé de référence spécialisé dans les études épidémiologiques et cliniques. Équipé pour les essais de phase II et III avec une large cohorte de patients diversifiée.'
+                },
+                en: {
+                    title: 'New-Bell Health District',
+                    location: 'Douala, Cameroon',
+                    desc: 'A reference health center specializing in epidemiological and clinical studies. Equipped for Phase II and III trials with a large and diverse patient cohort.'
+                },
+                pt: {
+                    title: 'Distrito de Saúde de New-Bell',
+                    location: 'Douala, Camarões',
+                    desc: 'Centro de saúde de referência especializado em estudos epidemiológicos e clínicos. Equipado para ensaios de fase II e III com uma ampla e diversificada coorte de pacientes.'
+                }
+            },
+            v2: {
+                image: 'assets/images/img5.jpeg',
+                mapQuery: 'Deido, Douala, Cameroun',
+                fr: {
+                    title: 'District de Santé de Deido',
+                    location: 'Douala, Cameroun',
+                    desc: "Institution de santé majeure reconnue pour son expertise en médecine tropicale et essais multicentriques. Dispose de laboratoires modernes et d'un personnel hautement qualifié."
+                },
+                en: {
+                    title: 'Deido Health District',
+                    location: 'Douala, Cameroon',
+                    desc: 'A major health institution recognized for its expertise in tropical medicine and multi-center trials, equipped with modern laboratories and highly qualified clinical staff.'
+                },
+                pt: {
+                    title: 'Distrito de Saúde de Deido',
+                    location: 'Douala, Camarões',
+                    desc: 'Instituição de saúde de referência reconhecida pela sua experiência em medicina tropical e ensaios multicêntricos, dispondo de laboratórios modernos e pessoal altamente qualificado.'
+                }
+            },
+            v3: {
+                image: 'assets/images/img8.jpeg',
+                mapQuery: 'Kenya',
+                fr: {
+                    title: 'BCRH Mother and Baby Hospital',
+                    location: 'Kenya',
+                    desc: 'Hôpital spécialisé dans la santé maternelle et infantile. Idéal pour les études observationnelles pédiatriques et les essais cliniques liés à la néonatalogie.'
+                },
+                en: {
+                    title: 'BCRH Mother and Baby Hospital',
+                    location: 'Kenya',
+                    desc: 'Hospital specializing in maternal and child health. Ideal for pediatric observational studies and neonatology clinical trials.'
+                },
+                pt: {
+                    title: 'BCRH Mother and Baby Hospital',
+                    location: 'Quénia',
+                    desc: 'Hospital especializado em saúde materna e infantil. Ideal para estudos observacionais pediátricos e ensaios clínicos em neonatologia.'
+                }
+            },
+            v4: {
+                image: 'assets/images/img9.jpeg',
+                mapQuery: 'Butere, Kenya',
+                fr: {
+                    title: 'Butere County Hospital',
+                    location: 'Butere, Kenya',
+                    desc: "Un partenaire de recherche stratégique en Afrique de l'Est avec un accès rapide aux communautés rurales pour des études à large échelle et des interventions en santé publique."
+                },
+                en: {
+                    title: 'Butere County Hospital',
+                    location: 'Butere, Kenya',
+                    desc: 'A strategic research partner in East Africa with strong access to rural communities for large-scale studies and public health interventions.'
+                },
+                pt: {
+                    title: 'Butere County Hospital',
+                    location: 'Butere, Quénia',
+                    desc: 'Parceiro estratégico de investigação na África Oriental, com acesso rápido às comunidades rurais para estudos de larga escala e intervenções de saúde pública.'
+                }
+            },
+            v5: {
+                image: 'assets/images/img4.jpeg',
+                mapQuery: 'Kaffrine, Senegal',
+                fr: {
+                    title: 'Monitoring de site — Étude sur la nutrition infantile (< 5 ans)',
+                    location: 'Kaffrine, Sénégal',
+                    desc: "Site partenaire en Afrique de l'Ouest dédié au monitoring d'une étude clinique visant à améliorer la nutrition et la santé des enfants de moins de 5 ans en milieu communautaire."
+                },
+                en: {
+                    title: 'Site Monitoring — Child Nutrition Study (Under 5)',
+                    location: 'Kaffrine, Senegal',
+                    desc: 'West African partner site dedicated to clinical monitoring for a study aimed at improving nutrition and health outcomes in children under 5 years old.'
+                },
+                pt: {
+                    title: 'Monitoramento de Centro — Estudo de Nutrição Infantil (< 5 anos)',
+                    location: 'Kaffrine, Senegal',
+                    desc: 'Centro parceiro na África Ocidental dedicado ao monitoramento clínico de um estudo destinado a melhorar a nutrição e a saúde de crianças com menos de 5 anos.'
+                }
+            },
+            v6: {
+                image: 'assets/images/img2.jpeg',
+                mapQuery: 'Malawi',
+                fr: {
+                    title: 'MEIRU - Malawi',
+                    location: 'Malawi',
+                    desc: 'Malawi Epidemiology and Intervention Research Unit. Une institution renommée pour la recherche sur les maladies non transmissibles avec des données de suivi démographique à long terme.'
+                },
+                en: {
+                    title: 'MEIRU - Malawi',
+                    location: 'Malawi',
+                    desc: 'Malawi Epidemiology and Intervention Research Unit. A renowned institution for non-communicable disease research supported by long-term demographic surveillance data.'
+                },
+                pt: {
+                    title: 'MEIRU - Malawi',
+                    location: 'Malawi',
+                    desc: 'Malawi Epidemiology and Intervention Research Unit. Instituição de renome na investigação sobre doenças não transmissíveis com dados de vigilância demográfica de longo prazo.'
+                }
+            }
+        };
 
-        // =========================================
-        // CAROUSEL & VISITS MODAL
-        // =========================================
-        function openVisitModal(title, location, desc, imageSrc) {
-            document.getElementById('vModalTitle').textContent = title;
-            const mapQuery = encodeURIComponent(location);
-            const mapHtml = `<iframe width="100%" height="250" frameborder="0" style="border:0; border-radius:12px; margin-top: 15px;" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>`;
+        function openVisitModal(visitId) {
+            const visit = visitsData[visitId];
+            if (!visit) return;
+            const info = visit[currentLang] || visit.fr;
+            document.getElementById('vModalTitle').textContent = info.title;
+            const mapQuery = encodeURIComponent(visit.mapQuery);
+            const mapHtml = `<iframe width="100%" height="240" frameborder="0" style="border:0; border-radius:12px; margin-top: 12px;" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" title="${info.location}"></iframe>`;
 
             document.getElementById('vModalContent').innerHTML = `
-                <div style="display:flex; flex-direction: column; gap: 15px;">
-                    <img src="${imageSrc}" alt="${data.title} - Acuvera Clinical" style="width:100%; height: 200px; object-fit: cover; border-radius: 12px;" />
-                    <p style="font-size: 1.1rem; color: var(--text-primary); font-weight: 500; margin: 0;"><i class="fas fa-map-marker-alt" style="color:var(--secondary-blue);"></i> ${location}</p>
-                    <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">${desc}</p>
+                <div style="display:flex; flex-direction: column; gap: 14px;">
+                    <img src="${visit.image}" alt="${info.title} - Acuvera Clinical" style="width:100%; height: 200px; object-fit: cover; border-radius: 12px;" />
+                    <p style="font-size: 1.05rem; color: var(--text-primary); font-weight: 600; margin: 0;"><i class="fas fa-map-marker-alt" style="color:var(--accent-ui); margin-right: 6px;"></i>${info.location}</p>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">${info.desc}</p>
                     ${mapHtml}
                 </div>
             `;
             document.getElementById('visitModalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
-
-            // Pause carousel auto-scroll when modal is open
             clearInterval(visitsCarouselInterval);
         }
 
@@ -4493,29 +5294,28 @@
             if (e && e.target.id !== 'visitModalOverlay') return;
             document.getElementById('visitModalOverlay').classList.remove('active');
             document.body.style.overflow = '';
-            startVisitsCarousel(); // resume
+            startVisitsCarousel();
         }
 
         function closeVisitModalBtn() {
             document.getElementById('visitModalOverlay').classList.remove('active');
             document.body.style.overflow = '';
-            startVisitsCarousel(); // resume
+            startVisitsCarousel();
         }
 
-        // Auto scroll
         let visitsCarouselInterval;
         function startVisitsCarousel() {
             clearInterval(visitsCarouselInterval);
             const track = document.getElementById('visitsCarousel');
             if (!track) return;
             visitsCarouselInterval = setInterval(() => {
-                const scrollAmount = track.offsetWidth > 600 ? 340 : track.offsetWidth;
+                const scrollAmount = track.offsetWidth > 600 ? 340 : track.offsetWidth * 0.88;
                 if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 10) {
-                    track.scrollTo({ left: 0, behavior: 'smooth' }); // rewind
+                    track.scrollTo({ left: 0, behavior: 'smooth' });
                 } else {
                     track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
                 }
-            }, 3500);
+            }, 3800);
         }
 
         window.addEventListener('load', () => {
@@ -4524,40 +5324,57 @@
             if (track) {
                 track.addEventListener('mouseenter', () => clearInterval(visitsCarouselInterval));
                 track.addEventListener('mouseleave', startVisitsCarousel);
-                track.addEventListener('touchstart', () => clearInterval(visitsCarouselInterval));
-                track.addEventListener('touchend', startVisitsCarousel);
+                track.addEventListener('touchstart', () => clearInterval(visitsCarouselInterval), { passive: true });
+                track.addEventListener('touchend', startVisitsCarousel, { passive: true });
             }
         });
 
         // =========================================
-        // 8. NAVBAR & MOBILE
+        // 11. NAVBAR, MOBILE MENU & ESCAPE KEY
         // =========================================
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
-            navbar.classList.toggle('scrolled', window.scrollY > 50);
-        });
+            if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
 
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
         const navOverlay = document.getElementById('navOverlay');
         const closeMenu = document.getElementById('closeMenu');
 
+        function closeMobileMenu() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
         function toggleMobileMenu() {
-            hamburger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            navOverlay.classList.toggle('active');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            const willOpen = !mobileMenu.classList.contains('active');
+            hamburger.classList.toggle('active', willOpen);
+            mobileMenu.classList.toggle('active', willOpen);
+            navOverlay.classList.toggle('active', willOpen);
+            document.body.style.overflow = willOpen ? 'hidden' : '';
         }
 
         hamburger.addEventListener('click', toggleMobileMenu);
-        closeMenu.addEventListener('click', toggleMobileMenu);
-        navOverlay.addEventListener('click', toggleMobileMenu);
+        closeMenu.addEventListener('click', closeMobileMenu);
+        navOverlay.addEventListener('click', closeMobileMenu);
         document.querySelectorAll('#mobileMenu a').forEach(link => {
-            link.addEventListener('click', toggleMobileMenu);
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeDrawer();
+                closeLegalDrawer();
+                closeVisitModalBtn();
+                closeMobileMenu();
+            }
         });
 
         // =========================================
-        // 9. FORMULAIRE
+        // 12. FORMULAIRE DE CONTACT
         // =========================================
         document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -4566,6 +5383,7 @@
             const email = document.getElementById('emailAddr');
             const company = document.getElementById('companyName');
             const message = document.getElementById('msgContent');
+            const dict = translations[currentLang] || translations.fr;
 
             document.querySelectorAll('.form-group').forEach(g => g.classList.remove('invalid'));
 
@@ -4588,10 +5406,9 @@
             }
 
             if (!isValid) {
-                const msg = currentLang === 'fr' ? 'Veuillez corriger les champs en rouge.' : 'Please correct the fields in red.';
                 const notif = document.createElement('div');
                 notif.className = 'notification error';
-                notif.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>${msg}</span>`;
+                notif.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>${dict['form.toast.error']}</span>`;
                 document.body.appendChild(notif);
                 setTimeout(() => {
                     notif.style.animation = 'slideOut 0.5s ease';
@@ -4600,10 +5417,9 @@
                 return;
             }
 
-            const msg = currentLang === 'fr' ? 'Message envoyé avec succès !' : 'Message sent successfully!';
             const notif = document.createElement('div');
             notif.className = 'notification success';
-            notif.innerHTML = `<i class="fas fa-check-circle"></i><span>${msg}</span>`;
+            notif.innerHTML = `<i class="fas fa-check-circle"></i><span>${dict['form.toast.success']}</span>`;
             document.body.appendChild(notif);
             setTimeout(() => {
                 notif.style.animation = 'slideOut 0.5s ease';
@@ -4614,22 +5430,27 @@
         });
 
         // =========================================
-        // 10. LOADER
+        // 13. LOADER (rapide, non bloquant)
         // =========================================
-        window.addEventListener('load', () => {
+        document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 1500);
+                const loader = document.getElementById('loader');
+                if (loader) loader.classList.add('hidden');
+            }, 500);
         });
 
         // =========================================
-        // 11. SMOOTH SCROLL
+        // 14. SMOOTH SCROLL (sans erreur sur href="#")
         // =========================================
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', e => {
-                e.preventDefault();
-                const target = document.querySelector(anchor.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const href = anchor.getAttribute('href');
+                if (!href || href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             });
         });
     </script>
